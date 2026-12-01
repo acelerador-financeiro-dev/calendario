@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico da Máquina de Conteúdo · César Karam</title>
+<meta name="description" content="Em 2 minutos: quanto tempo e dinheiro você perde fazendo conteúdo na mão, e o seu gargalo nº 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#373435;--t:#28D4CE;--o:#D97757;--bg:#141416;--card:#1d1d21;--mut:#a4a2ad;--line:#2c2c33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#f2f2f4;font:16px/1.45 Inter,system-ui,sans-serif;min-height:100vh;padding:20px 16px 40px}
+.w{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 12px Inter;letter-spacing:.12em;color:var(--mut)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin:14px 0 26px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--t);transition:width .3s}
+h1{font:400 44px/1.02 Anton,sans-serif;text-transform:uppercase;margin:10px 0 14px}
+h1 em{font-style:normal;color:var(--t)}
+h2{font:800 23px/1.25 Inter;margin-bottom:18px}
+p.s{color:var(--mut);margin-bottom:22px}
+.op{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);color:#f2f2f4;font:500 17px Inter;padding:16px 18px;border-radius:14px;margin-bottom:10px;cursor:pointer}
+.op:hover,.op:focus{border-color:var(--t);outline:none}
+input{width:100%;background:var(--card);border:2px solid var(--line);color:#fff;font:500 18px Inter;padding:16px;border-radius:14px;margin-bottom:12px}
+.btn{display:block;width:100%;text-align:center;background:var(--t);color:var(--g);font:800 18px Inter;padding:18px;border-radius:14px;border:0;cursor:pointer;text-decoration:none}
+.btn.o{background:var(--o);color:#fff}
+.nota{font:400 110px/1 Anton;color:var(--t)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card b{color:var(--t)} .card .k{font:700 12px Inter;letter-spacing:.1em;color:var(--mut);text-transform:uppercase;margin-bottom:6px}
+.big{font:800 30px Inter;color:#fff}
+.hide{display:none}
+.rod{font-size:12px;color:var(--mut);margin-top:24px;text-align:center}
+</style>
+</head>
+<body><div class="w">
+<div class="top"><span>MÁQUINA DE CONTEÚDO COM IA</span><span>@KARAM.CESAR</span></div>
+<div class="bar"><i id="pb"></i></div>
+<div id="app"></div>
+<p class="rod">César Karam · seus dados ficam só no seu celular até você decidir falar comigo.</p>
+</div>
+<script>
+// Diagnóstico da Máquina (01/12/2026). Modelo: diagnóstico com nota + gargalo nº 1 + conta em R$ (referência: Revenue Scale Diagnostic, Grant Cardone).
+// Filtro: mentoria (encontro + 3 meses) ou máquina low ticket. Sem servidor: a decisão abre o WhatsApp do César com o resultado.
+const ZAP='5531993025624';
+const P=[
+ {k:'posta',q:'Hoje você posta conteúdo?',o:[['Ainda não posto',0],['De vez em quando',1],['1 por dia',2],['2 ou mais por dia',3]]},
+ {k:'tempo',q:'Quanto tempo leva UM vídeo seu, da ideia até estar postado?',o:[['Até 1 hora',1],['1 a 2 horas',1.5],['2 a 4 horas',3],['Mais de 4 horas',5]]},
+ {k:'quem',q:'Quem faz o seu conteúdo hoje?',o:[['Eu, sozinho',0],['Eu + um freela',1],['Tenho equipe',2]]},
+ {k:'trava',q:'Onde você mais trava?',o:[['Não sei o que postar',  'pauta'],['Sei o tema, mas não sei escrever o roteiro','roteiro'],['Gravar',  'gravacao'],['Editar',  'edicao'],['Manter constância',  'constancia'],['Tenho view, mas não vendo','venda']]},
+ {k:'ia',q:'Como você usa IA hoje?',o:[['Não uso',0],['ChatGPT ou Claude de vez em quando',1],['Todo dia, mas na mão',2],['Já tenho alguma automação',3]]},
+ {k:'vende',q:'O que você vende?',o:[['Serviço (clínica, escritório, consultoria...)','servico'],['Produto físico / loja','produto'],['Curso ou mentoria','info'],['Ainda não vendo nada','nada']]},
+ {k:'ticket',q:'Quanto custa, em média, o que você vende?',o:[['Até R$ 500',300],['R$ 500 a R$ 3 mil',1500],['R$ 3 mil a R$ 10 mil',6000],['Mais de R$ 10 mil',15000]]},
+ {k:'fat',q:'Quanto o seu negócio fatura por mês?',o:[['Até R$ 10 mil',8000],['R$ 10 a 50 mil',30000],['R$ 50 a 200 mil',100000],['Mais de R$ 200 mil',300000]]},
+ {k:'hora',q:'Quanto vale UMA hora do seu trabalho?',o:[['Uns R$ 50',50],['Uns R$ 150',150],['Uns R$ 400',400],['R$ 1.000 ou mais',1000]]},
+ {k:'quando',q:'Quando você quer a máquina rodando no seu negócio?',o:[['Agora, pra ontem','agora'],['Nos próximos 30 dias','30'],['Só estou pesquisando','pesq']]},
+];
+const GARG={pauta:['PAUTA','Você perde tempo decidindo o que postar. A máquina pesquisa o que está bombando no seu nicho todo dia e te entrega 3 pautas prontas.'],
+ roteiro:['ROTEIRO','O seu tema é bom, mas o texto não prende. A máquina escreve no seu jeito de falar, modelando os vídeos que mais bombaram no seu nicho.'],
+ gravacao:['GRAVAÇÃO','Você trava na câmera. Com roteiro curto pronto no teleprompter, você grava 3 vídeos em 15 minutos.'],
+ edicao:['EDIÇÃO','A edição come o seu dia. A máquina edita, faz capa e legenda sozinha. Você só grava.'],
+ constancia:['CONSTÂNCIA','Você começa forte e para. A máquina agenda e posta no horário, todo dia, mesmo quando você some.'],
+ venda:['VENDA','Você tem atenção, mas ela não vira dinheiro. Falta isca, levantada de mão e direct que conversa e vende.']};
+let i=-1,R={},nome='';
+const app=document.getElementById('app'),pb=document.getElementById('pb');
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function tela(){
+ pb.style.width=Math.max(0,(i+1)/(P.length+1)*100)+'%';
+ if(i<0){app.innerHTML=`<h1>Quanto o conteúdo <em>na mão</em> está te custando?</h1>
+ <p class="s">10 perguntas, 2 minutos. No fim você recebe a nota da sua máquina de conteúdo, o seu gargalo nº 1 e quanto dinheiro você deixa na mesa por mês.</p>
+ <input id="nm" placeholder="Seu primeiro nome" autocomplete="given-name"><button class="btn" id="go">Começar o diagnóstico</button>`;
+  document.getElementById('go').onclick=()=>{nome=(document.getElementById('nm').value||'').trim().split(' ')[0];i=0;tela()};return}
+ if(i>=P.length){resultado();return}
+ const p=P[i];
+ app.innerHTML=`<p class="s">${i+1} de ${P.length}</p><h2>${nome?esc(nome)+', ':''}${p.q.charAt(0).toLowerCase()+p.q.slice(1)}</h2>`+p.o.map((o,j)=>`<button class="op" data-j="${j}">${o[0]}</button>`).join('');
+ app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{R[p.k]=p.o[+b.dataset.j][1];R[p.k+'_t']=p.o[+b.dataset.j][0];i++;tela()});
+}
+function resultado(){
+ pb.style.width='100%';
+ // nota 0-100: quanto da máquina já existe
+ let nota=10+R.posta*10+R.quem*8+R.ia*10-(R.tempo>=3?10:0);nota=Math.max(5,Math.min(95,Math.round(nota)));
+ const meta=60; // 2 vídeos por dia
+ const horasHoje=Math.round(meta*R.tempo), horasMaq=Math.round(meta*0.25), economia=(horasHoje-horasMaq)*R.hora;
+ const g=GARG[R.trava];
+ const mentoria=(R.fat>=50000||R.ticket>=6000)&&R.quando!=='pesq'&&R.vende!=='nada';
+ const msg=encodeURIComponent(`Oi César, fiz o Diagnóstico da Máquina. ${nome?'Sou '+nome+'. ':''}Nota ${nota}/100, gargalo: ${g[0]}. Vendo: ${R.vende_t}; ticket: ${R.ticket_t}; faturamento: ${R.fat_t}. ${mentoria?'Quero saber do encontro pra implantar a máquina no meu negócio.':'Quero a Máquina de Conteúdo.'}`);
+ app.innerHTML=`<p class="s">${nome?esc(nome)+', a':'A'} sua máquina de conteúdo hoje:</p>
+ <div class="nota">${nota}<span style="font-size:40px;color:var(--mut)">/100</span></div>
+ <div class="card"><div class="k">Seu gargalo nº 1</div><div class="big">${g[0]}</div><p style="margin-top:8px">${g[1]}</p></div>
+ <div class="card"><div class="k">A conta de 2 vídeos por dia</div>
+ <p>Na mão: <b>${horasHoje} horas por mês</b> do seu tempo.<br>Com a máquina: <b>${horasMaq} horas</b> (você só grava).</p>
+ <p style="margin-top:10px">Pelo valor da sua hora, isso é <span class="big" style="font-size:26px;color:var(--o)">R$ ${economia.toLocaleString('pt-BR')}</span> por mês que você deixa na mesa.</p></div>
+ ${mentoria?`<div class="card"><div class="k">O que eu recomendo pra você</div><p>Pelo tamanho do seu negócio, vale <b>implantar a máquina com acompanhamento</b>: um encontro em que eu monto tudo junto com você, no seu nicho, e 3 meses de suporte.</p></div>
+ <a class="btn o" href="https://wa.me/${ZAP}?text=${msg}">Quero o encontro com o César</a>`
+ :`<div class="card"><div class="k">O que eu recomendo pra você</div><p>Começar pela <b>Máquina de Conteúdo pronta</b>: as skills que eu uso, pra você instalar no seu Claude e sair do zero hoje.</p></div>
+ <a class="btn" href="https://wa.me/${ZAP}?text=${msg}">Quero a Máquina de Conteúdo</a>`}
+ <p class="s" style="margin-top:16px;text-align:center">Tira um print do seu resultado e manda junto.</p>`;
+}
+tela();
+</script>
+</body></html>
