@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como montei a minha máquina de conteúdo no Claude · César Karam</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Eu só gravo. O resto a máquina faz no Claude: pauta, roteiro no meu jeito, edição, postagem e análise. As 10 peças e os prompts pra você começar hoje.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F3EF;--ink:#373435;--ink2:#4d4a4b;--deep:#232122;--t:#28D4CE;--td:#0E8F8A;--o:#D97757;--card:#FBFAF7;--line:#E2DFD8;--dica:#E7EAE7;--aten:#F3E6DE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink2);font:300 17.9px/1.7 "Hanken Grotesk",system-ui,sans-serif}
+b,strong{font-weight:700;color:var(--ink)}
+.barra{background:var(--deep);color:#fff;text-align:center;padding:10px 16px 12px}
+.barra small{display:block;font:600 11px "Hanken Grotesk";letter-spacing:.16em;color:#bdbabb;margin-bottom:6px}
+.barra a{display:inline-block;background:var(--t);color:var(--deep);font:700 13px "Hanken Grotesk";padding:6px 14px;border-radius:100px;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:720px;margin:0 auto}
+.logo{font:400 22px Anton;letter-spacing:.02em;color:var(--ink);text-transform:uppercase}
+.logo em{font-style:normal;color:var(--td)}
+.chip{border:1.5px solid var(--o);color:var(--o);font:700 11px "Hanken Grotesk";letter-spacing:.12em;padding:4px 10px;border-radius:100px}
+main{max-width:720px;margin:0 auto;padding:0 22px 40px}
+.eyebrow{font:700 12px "Hanken Grotesk";letter-spacing:.16em;color:#8b8788;margin:26px 0 12px}
+.eyebrow i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--o);margin-right:8px}
+h1{font:400 40px/1.04 Anton,sans-serif;text-transform:uppercase;color:var(--ink);letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--o)}
+.lead{font-size:19px;color:#6a6667;margin:16px 0 8px}
+h2{font:400 27px/1.08 Anton,sans-serif;text-transform:uppercase;color:var(--ink);margin:46px 0 12px}
+p{margin:14px 0}
+.seta{list-style:none;margin:14px 0}
+.seta li{padding-left:26px;position:relative;margin:12px 0}
+.seta li:before{content:"→";position:absolute;left:0;color:var(--o);font-weight:600}
+.num{list-style:none;counter-reset:n;margin:14px 0}
+.num li{counter-increment:n;padding-left:30px;position:relative;margin:12px 0;font-weight:400}
+.num li:before{content:counter(n)".";position:absolute;left:0;color:var(--o);font-weight:800}
+.call{border-radius:16px;padding:18px 20px;margin:22px 0;font-size:16px;line-height:1.6;font-weight:400}
+.call .k{font:700 12px "Hanken Grotesk";letter-spacing:.14em;margin-bottom:8px}
+.dica{background:var(--dica);border:1px solid #d3d8d4;border-left:5px solid var(--ink)}.dica .k{color:var(--ink)}
+.aten{background:var(--aten);border:1px solid #e8d3c6;border-left:5px solid var(--o)}.aten .k{color:var(--o)}
+.caso{background:var(--deep);color:#e9e7e8}.caso .k{color:var(--t)}.caso b{color:#fff}
+.sc{border-radius:16px;padding:16px 20px;margin:12px 0;font-size:16px;font-weight:400}
+.sc .k{font:700 12px "Hanken Grotesk";letter-spacing:.14em;margin-bottom:6px}
+.sem{background:var(--aten);border:1px solid #e8d3c6}.sem .k{color:var(--o)}
+.com{background:#E2F4F2;border:1px solid #bfe6e3}.com .k{color:var(--td)}
+.pr{background:var(--deep);border-radius:18px;margin:22px 0;padding:18px 20px;box-shadow:0 10px 30px rgba(35,33,34,.18)}
+.pr .h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.pr .h span{font:700 12px "Hanken Grotesk";letter-spacing:.14em;color:var(--t)}
+.pr button{background:var(--t);color:var(--deep);border:0;border-radius:100px;font:800 12px "Hanken Grotesk";letter-spacing:.08em;padding:8px 14px;cursor:pointer;text-transform:uppercase;flex:none}
+.pr pre{white-space:pre-wrap;font:400 15px/1.55 "Hanken Grotesk",ui-monospace,monospace;color:rgba(244,243,239,.92)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 6px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.nums b{display:block;font:400 34px/1 Anton;color:var(--o);margin-bottom:6px}
+.nums span{font-size:14px;line-height:1.4;display:block;font-weight:400}
+.fonte{font-size:12.5px;color:#8b8788}
+.cap{background:var(--deep);color:#e9e7e8;border-radius:20px;padding:26px 22px;margin:44px 0 10px}
+.cap .k{font:700 12px "Hanken Grotesk";letter-spacing:.16em;color:var(--t)}
+.cap h2{color:#fff;margin:10px 0 8px;font-size:30px}
+.cap p{font-size:16px;font-weight:400}
+.pill{display:inline-block;background:#fff;color:var(--deep);font:700 15px "Hanken Grotesk";padding:13px 22px;border-radius:100px;text-decoration:none;margin-top:8px}
+.pill.t{background:var(--t)}
+.pill.d{background:var(--deep);color:#fff}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:18px 20px}
+summary{font:700 16px/1.4 "Hanken Grotesk";color:var(--ink);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--o);font-weight:800}
+details[open] summary:after{content:"−"}
+details p{font-size:16px;margin:10px 0 0;font-weight:400}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;margin:48px 0 20px}
+.prod .k{font:700 12px "Hanken Grotesk";letter-spacing:.16em;color:var(--o)}
+.prod h2{margin:10px 0 8px}
+.prod small{display:block;color:#8b8788;font-size:13px;margin:10px 0 4px}
+footer{text-align:center;font-size:13px;color:#8b8788;padding:20px 0 40px}
+.modal{position:fixed;inset:0;background:rgba(35,33,34,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal.on{display:flex}
+.mbox{background:var(--bg);border-radius:24px;padding:28px 22px 20px;max-width:420px;width:100%;text-align:center;position:relative;box-shadow:12px 12px 0 var(--deep)}
+.mbox .x{position:absolute;right:16px;top:12px;background:none;border:0;font-size:26px;color:#8b8788;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--o);color:#fff;font:700 12px "Hanken Grotesk";letter-spacing:.12em;padding:7px 14px;border-radius:100px}
+.mbox h3{font:800 24px/1.2 "Hanken Grotesk";color:var(--ink);margin:16px 0 8px}
+.mbox p{font-size:15.5px;font-weight:400;margin:0 0 16px}
+.mbtn{display:block;background:var(--deep);color:#fff;border-radius:100px;padding:15px 18px;text-decoration:none;margin:10px 0;font:700 17px "Hanken Grotesk"}
+.mbtn small{display:block;font:400 13px "Hanken Grotesk";color:#cfcccd;margin-top:2px}
+.mbox .nao{background:none;border:0;color:#8b8788;text-decoration:underline;font:400 15px "Hanken Grotesk";margin-top:6px;cursor:pointer}
+@media(min-width:700px){h1{font-size:54px}h2{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="barra"><small>MÁQUINA DE CONTEÚDO COM IA</small><a href="#maquina">Quero a máquina no meu negócio</a></div>
+<header><span class="logo">César <em>Karam</em></span><span class="chip">GUIA GRÁTIS</span></header>
+<main>
+<div class="eyebrow"><i></i>CONTEÚDO · DEZEMBRO DE 2026</div>
+<h1>Como montei a minha máquina de conteúdo <em>no Claude</em></h1>
+<p class="lead">Hoje eu só gravo. A pauta, o roteiro no meu jeito de falar, a edição, a capa, a postagem e a análise saem da máquina. Aqui está a máquina inteira, peça por peça, com os prompts pra você começar a sua hoje, sem programar.</p>
+<div class="nums">
+<div><b>do zero</b><span>perfil novo, criado em outubro de 2026, sem amigo nem parente seguindo</span></div>
+<div><b>112</b><span>publicações desde outubro, quase 3 por dia, com roteiro e edição da máquina</span></div>
+<div><b>115 mil</b><span>visualizações no melhor Reel desse perfil novo</span></div>
+<div><b>417 mil</b><span>visualizações num Reel do @karam.cesar, de 27/11</span></div>
+</div>
+<p class="fonte">Números do próprio Instagram, conferidos em 02/12/2026.</p>
+
+<h2>A minha história com conteúdo</h2>
+<p>Criar conteúdo é uma faca de dois gumes. Pode mudar a sua vida, e pode te derrubar.</p>
+<p>Eu comecei em 2021, depois da pandemia. Passei mais de um ano estudando, comprando mentoria, preso no perfeccionismo, tentando e errando. Em 2022 e em parte de 2023 eu acertei a mão: fui consistente, cresci, ganhei muitos seguidores, bati faturamento, gerei negócio. Pensei: daqui pra frente é só pra cima.</p>
+<p>Só que a forma como eu conduzia aquilo <b>fez muito mal pra minha cabeça</b>. Equipe pra escrever, equipe pra editar, vídeo que voltava porque não ficou bom, gente dando opinião em algo que tem que ser pessoal, comparação o dia inteiro. Era a coisa mais pesada da minha vida.</p>
+<p>Em 2023 eu falei: não quero mais mexer com isso. Fechei tudo. Pensei que nunca mais ia ter um Instagram. De 2023 até 2026 foi um período muito difícil: tentei vender sem aparecer, tentei funil com tráfego pago, perdi dinheiro em quase tudo.</p>
+<p>Aí eu passei meses estudando e montando uma máquina de conteúdo com IA, com uma ideia na cabeça: <b>eu quero ser só o artista.</b> Chegar, gravar o que tenho que gravar, e o resto acontecer. Criei um perfil e um canal do zero, sem contar pra ninguém, e postei cerca de 3 vídeos por dia.</p>
+<div class="call caso"><div class="k">✦ CASO REAL</div>Na primeira semana o perfil bateu 50 seguidores e <b>travou</b>. Três semanas de vídeo bom, e nada. Eu não parei. No <b>vídeo 87</b> veio o primeiro viral: <b>20 mil visualizações e 750 compartilhamentos</b> num dia. Depois vieram os de 100 mil.</div>
+<p>E a diferença que mais importa pra mim: <b>a minha parte, do roteiro até o post no ar, leva poucos minutos por vídeo.</b> Sempre foi a coisa mais pesada da vida. Hoje é leve.</p>
+
+<h2>Máquina não é prompt</h2>
+<p>Prompt é uma frase que você repete e explica tudo de novo toda vez. <b>Máquina é um processo que você ensina uma vez</b>: quem você é, como você fala, o que funciona no seu nicho e o que não pode sair. Depois disso, você pede e ela entrega.</p>
+<p>A minha tem 10 peças. Abaixo está cada uma: o que a minha faz sozinha e como você faz a sua versão hoje, na mão, com o Claude.</p>
+<ul class="seta">
+<li><b>Radar de pautas</b>: a notícia do dia e os vídeos que estouraram.</li>
+<li><b>Base 20×20</b>: os 20 maiores do nicho e os 20 vídeos que mais bombaram de cada um.</li>
+<li><b>Documento de voz</b>: como você fala, ensinado uma vez.</li>
+<li><b>Roteirista</b>: um roteiro só, pronto pra gravar.</li>
+<li><b>Juiz</b>: o roteiro passa por uma revisão antes de chegar em você.</li>
+<li><b>Gravação</b>: teleprompter, 3 vídeos em poucos minutos.</li>
+<li><b>Edição</b>: o estilo certo pra cada vídeo, som tratado, legenda e capa.</li>
+<li><b>Postagem</b>: grade de horários fixa, todo dia.</li>
+<li><b>Direct</b>: quem comenta a palavra recebe o que você prometeu.</li>
+<li><b>Análise e reciclados</b>: o que bombou na semana volta em versão nova.</li>
+</ul>
+<div class="call dica"><div class="k">→ DICA</div>Quase todo mundo quer automatizar a edição primeiro. Só que vídeo bem editado com roteiro fraco continua fraco. Comece pela base, pela voz e pelo roteiro.</div>
+
+<h2>1. Radar de pautas</h2>
+<p>A minha máquina acorda antes de mim. Ela confere a notícia que mexe com o meu público em pelo menos dois veículos sérios, olha os vídeos que passaram muito da média no meu nicho, e me entrega 3 pautas: uma notícia quente, uma reação a um vídeo viral e mais uma. Eu só escolho.</p>
+<div class="pr"><div class="h"><span>PROMPT · AS PAUTAS DO DIA</span><button>Copiar</button></div><pre>Meu nicho é [nicho] e o meu público é [público].
+Pesquise as notícias das últimas 48 horas que mexem com o bolso
+ou com a rotina desse público. Só vale notícia que aparece em pelo
+menos 2 veículos de imprensa sérios; cite os dois com o link.
+
+Me entregue 3 pautas de Reel, cada uma com:
+1. a manchete em uma linha;
+2. a minha opinião possível sobre ela, em uma frase forte;
+3. a primeira frase do vídeo.
+
+Não invente dado. Se não confirmou, não entra.</pre></div>
+
+<h2>2. A base 20×20</h2>
+<p>O erro de quem começa é pedir ideia pro Claude do zero. Ele devolve a média da internet: morno, genérico, com cara de IA. A minha máquina estuda <b>400 vídeos que o mercado já aprovou</b>: os 20 maiores perfis do nicho e os 20 vídeos que mais bombaram de cada um, transcritos. Um robô puxa isso pela API oficial do Instagram.</p>
+<div class="pr"><div class="h"><span>PROMPT · MONTAR A SUA BASE</span><button>Copiar</button></div><pre>Quero montar a base de referência do meu conteúdo.
+Meu nicho é: [seu nicho]. Meu público é: [quem você quer atingir].
+
+1. Liste os 20 perfis brasileiros desse nicho que mais crescem
+   no Instagram, com o número de seguidores e o que cada um vende.
+2. Para cada perfil, me diga que tipo de vídeo costuma ir melhor
+   (assunto, formato e jeito de abrir).
+3. No fim, me diga os 5 padrões de gancho que mais se repetem.
+
+Não invente número. Se não tiver certeza de um dado, escreva
+"conferir" do lado.</pre></div>
+<p>Na mão: abra a aba de Reels de cada perfil, pegue os vídeos com mais visualizações e cole as transcrições no Claude. Comece com 3 perfis e 5 vídeos de cada.</p>
+
+<h2>3. O seu documento de voz</h2>
+<p>Roteiro de IA tem cara de IA porque ela não sabe como você fala. A minha máquina tem um documento com o meu jeito de abrir, o meu ritmo, as minhas expressões e as palavras que eu nunca falo. Ele saiu dos meus próprios vídeos.</p>
+<div class="pr"><div class="h"><span>PROMPT · O SEU DOCUMENTO DE VOZ</span><button>Copiar</button></div><pre>Abaixo estão as transcrições de [3 a 5] vídeos meus que foram bem.
+Quero que você monte o meu DOCUMENTO DE VOZ.
+
+Antes de escrever, me entreviste: faça todas as perguntas de uma vez,
+numeradas, sobre o meu público, o que eu vendo, as minhas opiniões
+fortes, as palavras que eu uso e as que eu nunca usaria.
+
+Depois das minhas respostas, escreva o documento com:
+1. como eu abro um vídeo;
+2. o tamanho das minhas frases e o meu ritmo;
+3. palavras e expressões minhas;
+4. palavras proibidas (as que soam como IA ou que eu não falo);
+5. como eu fecho um vídeo e peço o comentário.
+
+TRANSCRIÇÕES:
+[cole aqui]</pre></div>
+<p>Guarde esse documento num <b>Projeto do Claude</b>. Toda conversa daquele projeto já começa sabendo como você fala.</p>
+
+<h2>4. O roteiro que sai pronto</h2>
+<p>No começo, a IA me devolvia três versões e uma lista de "ângulos possíveis". Parecia ajuda, mas virou mais trabalho: eu tinha que escolher, juntar e reescrever. Teve roteiro que eu mesmo reescrevi na hora e ficou cem vezes melhor. Foi aí que eu entendi: <b>a máquina tem que aprender com cada correção minha</b>, e entregar um roteiro só.</p>
+<div class="sc sem"><div class="k">✕ COMO ERA</div>3 versões, 5 ganchos pra escolher, texto com cara de IA, e eu reescrevendo metade.</div>
+<div class="sc com"><div class="k">✓ COMO É</div>1 roteiro no meu jeito de falar, uma ideia por linha, direto pro teleprompter.</div>
+<div class="pr"><div class="h"><span>PROMPT · ROTEIRO A PARTIR DE UMA REFERÊNCIA</span><button>Copiar</button></div><pre>Use o meu documento de voz. Vou colar a transcrição de um vídeo
+que bombou no meu nicho. Quero a MINHA versão, não uma cópia.
+
+1. Me diga em uma linha por que o gancho dele segura.
+2. Escreva UM roteiro pronto pra gravar, de até 60 segundos:
+   - a primeira frase já é a minha opinião, sem enrolação;
+   - uma ideia por linha, frases curtas, do jeito que eu falo;
+   - a minha experiência no lugar da dele;
+   - no fim, UM pedido só: "comenta [PALAVRA] que eu te mando [o que
+     eu vou entregar]".
+3. Não me dê opções, não me dê variações, não explique o roteiro.
+   Só o texto pra eu ler no teleprompter.
+
+Se faltar informação, me pergunte tudo de uma vez antes de escrever.
+
+TRANSCRIÇÃO:
+[cole aqui]</pre></div>
+<p>Toda vez que você corrigir um roteiro, mande a correção pro Claude e peça: <b>"atualize o meu documento de voz pra esse erro nunca mais acontecer"</b>. É assim que ela vai ficando com a sua cara.</p>
+
+<h2>5. O juiz</h2>
+<p>Na minha máquina, nenhum roteiro chega em mim sem passar por uma revisão. O juiz foi treinado com dezenas de roteiros reais meus, os que eu aprovei e os que eu reprovei, e barra o que tem cara de IA, frase genérica, gancho fraco ou mais de um pedido no fim.</p>
+<div class="pr"><div class="h"><span>PROMPT · REVISAR ANTES DE GRAVAR</span><button>Copiar</button></div><pre>Você é o revisor mais exigente dos meus roteiros. Use o meu
+documento de voz. Reprove o roteiro abaixo se tiver qualquer um:
+- primeira frase que não prende em 3 segundos;
+- frase genérica que qualquer pessoa poderia dizer;
+- palavra que soa como IA ou que eu não falo;
+- número sem fonte;
+- mais de um pedido no fim.
+Se reprovar, diga a linha e reescreva só ela. Se aprovar, responda
+"pode gravar".
+
+ROTEIRO:
+[cole aqui]</pre></div>
+
+<h2>6. Gravação</h2>
+<p>É a única parte minha. Os roteiros chegam curtos, uma ideia por linha. Eu colo no app de teleprompter, deixo rolar devagar e gravo 3 vídeos de uma vez. O roteiro já fala do meu jeito, então quase não mudo nada na hora.</p>
+
+<h2>7. Edição</h2>
+<p>A minha máquina não edita tudo igual. Antes de editar, ela escolhe o estilo pelo que o vídeo fala: <b>número na tela</b> quando tem conta, <b>imagens que trocam</b> quando é história ou notícia, e <b>edição mínima</b> quando é reflexão. Ela trata o som da voz, faz a legenda, a capa e a descrição. Sem capa, não posta.</p>
+<div class="call dica"><div class="k">→ NA MÃO</div>Antes de abrir o editor, pergunte ao Claude: "pelo roteiro abaixo, esse vídeo pede números na tela, imagens ou edição mínima? Por quê?". Só isso já evita o vídeo de reflexão cheio de efeito.</div>
+
+<h2>8. Postagem</h2>
+<p>Constância é a peça que mais derruba gente. A minha máquina tem horário fixo pra cada tipo de vídeo: reflexão de manhã cedo, notícia no fim da manhã, isca à tarde e reação no fim do dia. Ela posta direto no Instagram e no YouTube, no horário, mesmo quando eu sumo. E avisa quando um horário vai ficar vazio.</p>
+
+<h2>9. O direct</h2>
+<p>Todo vídeo termina com um pedido só: comenta uma palavra. Quem comenta recebe no direct exatamente o que eu prometi no vídeo. Foi assim que chegou este guia até você.</p>
+<div class="call aten"><div class="k">⚠ ATENÇÃO</div>Prometa no vídeo só o que você vai entregar no direct. Se você diz "te mando o passo a passo", mande o passo a passo, não uma página de venda.</div>
+
+<h2>10. Análise e reciclados</h2>
+<p>Toda semana eu recebo o relatório: os 3 vídeos que mais bombaram, o momento exato em que prenderam, o que repetir e o que parar. E a máquina transforma esses 3 em <b>6 roteiros novos</b>, mantendo o que funcionou. O que já provou que funciona volta, em versão nova.</p>
+<div class="pr"><div class="h"><span>PROMPT · OS RECICLADOS DA SEMANA</span><button>Copiar</button></div><pre>Abaixo estão os meus 3 Reels com mais visualizações desta semana,
+com a transcrição e os números (views, compartilhamentos, comentários).
+
+1. Para cada um, diga em uma linha o que fez ele funcionar
+   (o gancho, o assunto ou o formato).
+2. Escreva 2 roteiros novos para cada um, usando o meu documento
+   de voz: mesmo motivo de sucesso, assunto ou ângulo diferente,
+   sem repetir frase do original.
+3. Me entregue os 6 prontos pra gravar, sem explicar.
+
+MEUS 3 VÍDEOS:
+[cole aqui]</pre></div>
+<div class="pr"><div class="h"><span>PROMPT · NÃO REPETIR ASSUNTO</span><button>Copiar</button></div><pre>Abaixo estão as legendas dos meus últimos 30 posts e o roteiro que
+eu vou gravar hoje.
+
+1. Esse assunto já saiu nos últimos 30 dias? Se sim, qual post.
+2. Se já saiu, me dê um ângulo novo que não repita o anterior.
+3. Se não saiu, responda só "pode gravar".
+
+MEUS ÚLTIMOS POSTS:
+[cole aqui]
+
+ROTEIRO DE HOJE:
+[cole aqui]</pre></div>
+
+<h2>Por onde começar esta semana</h2>
+<ol class="num">
+<li>Monte a base com 3 perfis e 5 vídeos de cada.</li>
+<li>Faça o seu documento de voz e guarde num Projeto do Claude.</li>
+<li>Escreva 3 roteiros, passe pelo juiz e grave os três no mesmo dia.</li>
+<li>Toda correção sua vira regra no documento de voz.</li>
+<li>No fim da semana, rode os reciclados dos seus 3 melhores.</li>
+</ol>
+<p>Não é mágica e não precisa programar. É você escrevendo, em português, o processo que já está na sua cabeça.</p>
+
+
+<h2>O que este guia não faz por você</h2>
+<p>Aqui está a máquina inteira, e você consegue rodar cada peça na mão com esses prompts. A diferença pra minha é que <b>na minha ninguém precisa colar nada</b>: o radar roda sozinho de madrugada, a base se atualiza pela API, o juiz revisa, a edição e a postagem acontecem no horário, e o relatório chega no fim da semana.</p>
+<p>Isso são skills e automações prontas, montadas e ajustadas no seu negócio.</p>
+
+<h2>Dúvidas rápidas</h2>
+<details><summary>Preciso saber programar?</summary><p>Não. Tudo é conversa em português com o Claude. Os prompts deste guia você copia e cola.</p></details>
+<details><summary>Preciso pagar o Claude?</summary><p>Pra rodar a máquina todo dia, sim: o plano pago do Claude. Pra testar os prompts deste guia, o plano grátis já serve.</p></details>
+<details><summary>Serve pro meu nicho?</summary><p>Serve pra qualquer negócio que precisa aparecer: clínica, escritório, loja, consultoria, imóveis. A base 20×20 é montada com os perfis do seu nicho, e o documento de voz com os seus vídeos.</p></details>
+<details><summary>Quanto tempo leva pra montar?</summary><p>Na mão, uma tarde pra base e o documento de voz, e a primeira semana pra ajustar o roteiro. Montada por mim no seu negócio, você só grava desde a primeira semana.</p></details>
+<details><summary>Não gosto de aparecer. Funciona?</summary><p>Eu também achava que não era pra mim, e parei por isso. O que mudou foi tirar todo o peso do caminho: chega o roteiro pronto, eu leio no teleprompter e acabou. Gravar 3 vídeos leva poucos minutos.</p></details>
+
+<div class="prod" id="maquina">
+<div class="k">MÁQUINA DE CONTEÚDO · MONTADA NO SEU NEGÓCIO</div>
+<h2>A máquina que faz <em>quase tudo</em> o que eu posto</h2>
+<p>Pesquisa a pauta do dia, escreve no seu jeito de falar, edita, posta no horário e te manda o relatório da semana. Você só grava.</p>
+<p>Se você tem um negócio e quer a máquina rodando no seu nicho, me chama que eu te mostro como fica no seu caso.</p>
+<a class="pill d" href="https://wa.me/5531993025624?text=Oi%20C%C3%A9sar%2C%20li%20o%20guia%20da%20m%C3%A1quina%20e%20quero%20montar%20a%20minha%20no%20meu%20neg%C3%B3cio.">Falar com o César →</a>
+<small>Atendimento direto comigo, pelo WhatsApp.</small>
+</div>
+</main>
+<footer>© 2026 César Karam · Máquina de Conteúdo com IA · <a href="https://instagram.com/karam.cesar" style="color:inherit">@karam.cesar</a></footer>
+
+<div class="modal" id="m"><div class="mbox">
+<button class="x" aria-label="Fechar">×</button>
+<span class="tag">MÁQUINA DE CONTEÚDO · COM IA</span>
+<h3>Quer essa máquina rodando no seu negócio?</h3>
+<p>Eu monto com você, no seu nicho e no seu jeito de falar. Você só grava.</p>
+<a class="mbtn" href="https://wa.me/5531993025624?text=Oi%20C%C3%A9sar%2C%20li%20o%20guia%20da%20m%C3%A1quina%20e%20quero%20montar%20a%20minha%20no%20meu%20neg%C3%B3cio.">Quero a máquina no meu negócio →<small>Conversa direta comigo, pelo WhatsApp</small></a>
+<button class="nao">Agora não</button>
+</div></div>
+<script>
+document.querySelectorAll('.pr button').forEach(b=>b.onclick=()=>{const p=b.closest('.pr').querySelector('pre');
+(navigator.clipboard?navigator.clipboard.writeText(p.innerText):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1600)}).catch(()=>{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r)})});
+const m=document.getElementById('m');let visto=false;try{visto=sessionStorage.getItem('mq')=='1'}catch(e){}
+function fecha(){m.classList.remove('on');try{sessionStorage.setItem('mq','1')}catch(e){}}
+m.querySelector('.x').onclick=fecha;m.querySelector('.nao').onclick=fecha;m.onclick=e=>{if(e.target===m)fecha()};
+addEventListener('scroll',()=>{if(visto)return;const f=scrollY/(document.body.scrollHeight-innerHeight);if(f>.5){visto=true;m.classList.add('on')}},{passive:true});
+</script>
+</body></html>
