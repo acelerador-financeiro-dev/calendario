@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserva de Emergência · Acelerador Financeiro</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#00C978;--vv:#00EB8F;--p:#0f1419;--m:#5b6670;--l:#e6ebe8;--bg:#f5faf7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--p);font:16px/1.5 Inter,system-ui,sans-serif;padding:0 16px 48px}
+.w{max-width:620px;margin:0 auto}
+header{background:var(--p);color:#fff;margin:0 -16px;padding:28px 20px 26px}
+header .w{max-width:620px}
+.tag{display:inline-block;background:var(--vv);color:var(--p);font:800 12px Inter;letter-spacing:.08em;padding:4px 10px;border-radius:6px}
+h1{font:800 30px/1.15 Inter;margin:12px 0 8px}
+header p{color:#c9d3cf}
+h2{font:800 21px/1.25 Inter;margin:32px 0 10px}
+h2 span{color:var(--v)}
+p{margin:8px 0}
+.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 6px;border-bottom:1px solid var(--l)} td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+tr.t td{border-bottom:0;font-weight:800;background:#effaf4}
+.calc label{display:block;font:700 14px Inter;margin:12px 0 4px}
+.calc input,.calc select{width:100%;font:600 18px Inter;padding:12px;border:2px solid var(--l);border-radius:10px}
+.res{font:800 26px Inter;color:var(--v);margin-top:14px}
+.ok li{margin:6px 0 6px 20px}
+.cta{background:var(--p);color:#fff;border-radius:14px;padding:18px;margin-top:28px}
+.cta b{color:var(--vv)}
+small{color:var(--m)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<span class="tag">ACELERADOR FINANCEIRO</span>
+<h1>Reserva de emergência: a conta que separa quem dorme tranquilo de quem vive no aperto</h1>
+<p>Empresa séria olha DRE e balanço todo mês. A sua casa também é uma empresa. Em 15 minutos você descobre quanto precisa guardar, em quanto tempo chega lá e onde deixar o dinheiro.</p>
+</div></header>
+<div class="w">
+
+<h2>1. A <span>DRE</span> da sua casa</h2>
+<p>DRE é o resultado do mês: quanto entrou, quanto saiu e quanto sobrou. Faça a sua com os números do último mês. Exemplo de uma família:</p>
+<div class="card"><table>
+<tr><td>Receita (salários líquidos)</td><td>R$ 9.000</td></tr>
+<tr><td>(−) Despesas essenciais: aluguel, mercado, contas, escola, transporte, saúde</td><td>R$ 5.500</td></tr>
+<tr><td>(−) Despesas variáveis: lazer, delivery, compras</td><td>R$ 2.300</td></tr>
+<tr><td>(−) Parcelas e dívidas</td><td>R$ 700</td></tr>
+<tr class="t"><td>(=) Resultado do mês (o que sobra)</td><td>R$ 500</td></tr>
+</table></div>
+<p>Se o seu resultado deu negativo, a prioridade não é a reserva: é parar o buraco. Comece cortando as variáveis e renegociando as dívidas.</p>
+
+<h2>2. O <span>balanço</span>: quanto você vale hoje</h2>
+<p>Balanço é a foto do patrimônio. Some tudo o que você tem e tire tudo o que você deve.</p>
+<div class="card"><table>
+<tr><td>Ativos: dinheiro guardado, investimentos, carro, imóvel</td><td>R$ 60.000</td></tr>
+<tr><td>(−) Passivos: cartão, empréstimo, financiamento</td><td>R$ 38.000</td></tr>
+<tr class="t"><td>(=) Patrimônio líquido</td><td>R$ 22.000</td></tr>
+</table></div>
+<p>Repare: carro e imóvel não pagam emergência. Na hora do aperto, o que salva é <b>dinheiro com liquidez</b>, que você saca no mesmo dia.</p>
+
+<h2>3. Quanto é a <span>sua reserva</span></h2>
+<p>A regra: <b>despesas essenciais × 6 meses</b> se você tem carteira assinada; <b>× 12 meses</b> se é autônomo, empresário ou tem renda que oscila. Faça a sua conta:</p>
+<div class="card calc">
+<label>Suas despesas essenciais por mês (R$)</label><input id="d" type="number" inputmode="numeric" value="5500">
+<label>Seu tipo de renda</label><select id="t"><option value="6">Carteira assinada ou servidor (6 meses)</option><option value="12">Autônomo, empresário ou renda variável (12 meses)</option></select>
+<label>Quanto você consegue guardar por mês (R$)</label><input id="g" type="number" inputmode="numeric" value="500">
+<div class="res" id="r"></div><small id="r2"></small>
+</div>
+
+<h2>4. Onde deixar a reserva</h2>
+<p>Reserva tem 3 regras, nesta ordem: <b>segurança</b>, <b>saque no mesmo dia</b> e só depois <b>rendimento</b>.</p>
+<ul class="ok">
+<li><b>Título público pós-fixado atrelado à Selic</b>: garantido pelo Tesouro Nacional, saque rápido.</li>
+<li><b>CDB com liquidez diária que pague 100% do CDI ou mais</b>, em banco coberto pelo <b>FGC</b> (garantia de até R$ 250 mil por CPF, por instituição).</li>
+<li><b>Divida entre 2 instituições</b> quando a reserva crescer: se um banco tiver problema, você não fica travado.</li>
+</ul>
+<p>Na maioria dos cenários, a poupança rende menos que 100% do CDI. Reserva não é lugar de ação, cripto nem de qualquer coisa que pode valer menos no dia em que você precisar.</p>
+
+<div class="cta">
+<p><b>Faça hoje:</b> a sua DRE do último mês, o seu balanço e a conta acima. Com os três números na mão, você sabe exatamente onde está e quando chega lá.</p>
+<p style="margin-top:10px">Segue o <b>@aceleradorfinanceiro</b>: todo dia tem conta de verdade sobre dívida, reserva e investimento.</p>
+</div>
+<p style="margin-top:20px"><small>Conteúdo educativo. Não é recomendação de investimento individual.</small></p>
+</div>
+<script>
+function c(){const d=+document.getElementById('d').value||0,t=+document.getElementById('t').value,g=+document.getElementById('g').value||0;
+const meta=d*t,f=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+document.getElementById('r').textContent='Sua reserva: '+f(meta);
+document.getElementById('r2').textContent=g>0?('Guardando '+f(g)+' por mês, você chega lá em '+Math.ceil(meta/g)+' meses (sem contar o rendimento).'):'Coloque quanto consegue guardar por mês.'}
+['d','t','g'].forEach(i=>document.getElementById(i).addEventListener('input',c));c();
+</script>
+</body></html>
