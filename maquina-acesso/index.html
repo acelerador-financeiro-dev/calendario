@@ -25,8 +25,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--t)}textarea{min-heigh
 </div>
 <script>
 const URL_SB='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/leads_maquina', K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc';
-const ISCA={maquina:{intro:'guia completo da minha máquina de conteúdo',sub:'As 10 peças e os prompts pra você copiar e colar no Claude. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
- muse:{intro:'31 comandos do Muse',sub:'Os comandos prontos pra copiar e colar. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
+const ISCA={maquina:{ar:'ao',intro:'guia completo da minha máquina de conteúdo',sub:'As 10 peças e os prompts pra você copiar e colar no Claude. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
+ muse:{ar:'aos',intro:'31 comandos do Muse',sub:'Os comandos prontos pra copiar e colar. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
 const QS=new URLSearchParams(location.search),PAL=(QS.get('p')||'maquina').toLowerCase(),IS=ISCA[PAL]||ISCA.maquina;
 const P=[
  {k:'intro'},
@@ -41,7 +41,7 @@ const P=[
 let i=0,R={};const app=document.getElementById('app'),pb=document.getElementById('pb');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tela(){pb.style.width=(i/(P.length))*100+'%';const p=P[i];
- if(p.k==='intro'){app.innerHTML='<h1>Preencha pra receber o acesso gratuito ao <span class="r">'+IS.intro+'</span></h1><p class="s">'+IS.sub+'</p><div class="nav"><button class="prox" id="nx">Começar</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
+ if(p.k==='intro'){app.innerHTML='<h1>Preencha pra receber o acesso gratuito '+IS.ar+' <span class="r">'+IS.intro+'</span></h1><p class="s">'+IS.sub+'</p><div class="nav"><button class="prox" id="nx">Começar</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
  let campo=p.o?p.o.map((o,j)=>'<button class="op'+(R[p.k]===o?' on':'')+'" data-j="'+j+'"><i></i>'+esc(o)+'</button>').join(''):(p.t==='area'?'<textarea id="f" placeholder="'+(p.ph||'')+'">'+esc(R[p.k]||'')+'</textarea>':'<input id="f" type="'+p.t+'" placeholder="'+p.ph+'" value="'+esc(R[p.k]||'')+'" autocomplete="'+({nome:'name',whatsapp:'tel',email:'email'}[p.k]||'off')+'">');
  app.innerHTML='<h1>'+p.q+(p.opc?'':' <span class="r">*</span>')+'</h1>'+(p.s?'<p class="s">'+p.s+'</p>':'')+campo+'<div class="err" id="er"></div><div class="nav"><button class="ant" id="an">Anterior</button><button class="prox" id="nx">'+(i===P.length-1?'Enviar':'Próximo')+'</button></div>';
  const f=document.getElementById('f'); if(f){f.focus();f.onkeydown=e=>{if(e.key==='Enter'&&p.t!=='area'){e.preventDefault();ir()}}}
