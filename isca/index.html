@@ -60,7 +60,7 @@ function degrau(){if(R._guardado===3)return 4;if(R._situacao===0)return 1;if(R._
 function envia(){const body={palavra:PAL||null,nome:R.nome,whatsapp:R.whatsapp,email:R.email,situacao:R.situacao,guardado:R.guardado,objetivo:R.objetivo,fundador:R._guardado===3?null:(R._fundador===0?'sim':'nao'),consultoria:R._guardado===3?['cesar','time','nao'][R._consultoria]:null,degrau:degrau()};
  fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)}).catch(()=>{})}
 function fim(){const g=degrau(),d=T.degraus[String(g)];let h=`<div class="d"><b>${esc(d.titulo)}</b>${esc(d.frase)}</div>`;
- if(g===4){const C=T.consultoria,k=['fim_cesar','fim_time','fim_nao'][R._consultoria]||'fim_nao',F=C[k];h=`<div class="d"><b>${esc(F.titulo)}</b>${esc(F.frase)}</div>`;if(k==='fim_cesar')h+=`<a class="go z" href="https://wa.me/${ZAP}?text=${encodeURIComponent(F.texto_zap)}">${esc(F.botao_zap)}</a>`;h+=cartao();}
+ if(g===4){const C=T.consultoria,k=['fim_cesar','fim_time','fim_nao'][R._consultoria]||'fim_nao',F=C[k];h=`<div class="d"><b>${esc(F.titulo)}</b>${esc(F.frase)}</div>`;if(k==='fim_cesar'){const W=`https://wa.me/${ZAP}?text=${encodeURIComponent(F.texto_zap)}`;h+=`<a class="go z" href="${W}">${esc(F.botao_zap)}</a>`;setTimeout(()=>{location.href=W},1800)}h+=cartao();}
  const m=MAT[PAL];if(m&&BM)h+=`<a class="go" style="margin-top:10px" href="${m}">${esc(BM)}</a>`;
  if(PAL==='mentoria'&&g!==4)h+=`<a class="go z" style="margin-top:10px" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Oi, César! Respondi o formulário do Acelerador e quero saber como funciona a mentoria.')}">${esc(T.degraus['4'].botao_zap)}</a>`;
  return h}
