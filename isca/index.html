@@ -62,7 +62,7 @@ function envia(){const body={palavra:PAL||null,nome:R.nome,whatsapp:R.whatsapp,e
 function fim(){const g=degrau(),d=T.degraus[String(g)];let h=`<div class="d"><b>${esc(d.titulo)}</b>${esc(d.frase)}</div>`;
  if(g===4){const C=T.consultoria,k=['fim_cesar','fim_time','fim_nao'][R._consultoria]||'fim_nao',F=C[k];h=`<div class="d"><b>${esc(F.titulo)}</b>${esc(F.frase)}</div>`;if(k==='fim_cesar'){const W=`https://wa.me/${ZAP}?text=${encodeURIComponent(F.texto_zap)}`;h+=`<a class="go z" href="${W}">${esc(F.botao_zap)}</a>`;setTimeout(()=>{location.href=W},1800)}h+=cartao();}
  const m=MAT[PAL];if(m&&BM)h+=`<a class="go" style="margin-top:10px" href="${m}">${esc(BM)}</a>`;
- if(PAL==='mentoria'&&g!==4)h+=`<a class="go z" style="margin-top:10px" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Oi, César! Respondi o formulário do Acelerador e quero saber como funciona a mentoria.')}">${esc(T.degraus['4'].botao_zap)}</a>`;
+ if((PAL==='mentoria'||PAL==='analise')&&g!==4)h+=`<a class="go z" style="margin-top:10px" href="https://wa.me/${ZAP}?text=${encodeURIComponent('Oi, César! Respondi o formulário do Acelerador e quero saber como funciona a mentoria.')}">${esc(T.degraus['4'].botao_zap)}</a>`;
  return h}
 tela();
 </script></body></html>
