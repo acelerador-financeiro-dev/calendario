@@ -25,23 +25,25 @@ input:focus,textarea:focus{outline:none;border-color:var(--t)}textarea{min-heigh
 </div>
 <script>
 const URL_SB='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/leads_maquina', K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc';
-const GUIA='https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/';
+const ISCA={maquina:{intro:'guia completo da minha máquina de conteúdo',sub:'As 10 peças e os prompts pra você copiar e colar no Claude. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
+ muse:{intro:'31 comandos do Muse',sub:'Os comandos prontos pra copiar e colar. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
+const QS=new URLSearchParams(location.search),PAL=(QS.get('p')||'maquina').toLowerCase(),IS=ISCA[PAL]||ISCA.maquina;
 const P=[
  {k:'intro'},
  {k:'nome',q:'Qual é o seu nome e sobrenome?',t:'text',ph:'Ex.: Maria Silva',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
  {k:'whatsapp',q:'Qual é o seu WhatsApp?',s:'Com DDD. É por ele que a gente vai falar com você.',t:'tel',ph:'(31) 99999-9999',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'},
- {k:'email',q:'Qual é o seu melhor e-mail?',t:'email',ph:'voce@email.com',v:x=>/^\S+@\S+\.\S+$/.test(x.trim())||'Digite um e-mail válido.'},
+ {k:'email',q:'Qual é o seu melhor e-mail?',s:'Opcional. Se preferir, é só tocar em Próximo.',opc:1,t:'email',ph:'voce@email.com',v:x=>!x.trim()||/^\S+@\S+\.\S+$/.test(x.trim())||'Digite um e-mail válido ou deixe em branco.'},
  {k:'instagram',q:'Qual é o @ do Instagram ou o site do seu negócio?',s:'Se não tiver, escreva "não tenho".',t:'text',ph:'@seunegocio',v:x=>x.trim().length>=2||'Preencha ou escreva "não tenho".'},
- {k:'negocio',q:'Em poucas palavras, o que você vende?',s:'Ex.: clínica de estética, consultoria, loja de roupas.',t:'area',v:x=>x.trim().length>=3||'Conta em poucas palavras.'},
+ {k:'negocio',q:'O que você vende?',o:['Serviço (clínica, consultoria, escritório, agência)','Produto (loja física ou on-line)','Curso, mentoria ou infoproduto','Ainda não tenho negócio','Outro']},
  {k:'faturamento',q:'Qual é o faturamento médio do seu negócio por mês?',o:['Ainda não faturo','Até R$ 10 mil','R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil']},
  {k:'call',q:'Você topa uma conversa hoje pra ver como fica a Máquina de Conteúdo rodando no seu negócio?',o:['Sim, quero hoje','Topo, mas não hoje','Agora não']},
 ];
 let i=0,R={};const app=document.getElementById('app'),pb=document.getElementById('pb');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tela(){pb.style.width=(i/(P.length))*100+'%';const p=P[i];
- if(p.k==='intro'){app.innerHTML='<h1>Preencha pra receber o acesso gratuito ao <span class="r">guia completo da minha máquina de conteúdo</span></h1><p class="s">As 10 peças e os prompts pra você copiar e colar no Claude. Leva 1 minuto.</p><div class="nav"><button class="prox" id="nx">Começar</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
+ if(p.k==='intro'){app.innerHTML='<h1>Preencha pra receber o acesso gratuito ao <span class="r">'+IS.intro+'</span></h1><p class="s">'+IS.sub+'</p><div class="nav"><button class="prox" id="nx">Começar</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
  let campo=p.o?p.o.map((o,j)=>'<button class="op'+(R[p.k]===o?' on':'')+'" data-j="'+j+'"><i></i>'+esc(o)+'</button>').join(''):(p.t==='area'?'<textarea id="f" placeholder="'+(p.ph||'')+'">'+esc(R[p.k]||'')+'</textarea>':'<input id="f" type="'+p.t+'" placeholder="'+p.ph+'" value="'+esc(R[p.k]||'')+'" autocomplete="'+({nome:'name',whatsapp:'tel',email:'email'}[p.k]||'off')+'">');
- app.innerHTML='<h1>'+p.q+' <span class="r">*</span></h1>'+(p.s?'<p class="s">'+p.s+'</p>':'')+campo+'<div class="err" id="er"></div><div class="nav"><button class="ant" id="an">Anterior</button><button class="prox" id="nx">'+(i===P.length-1?'Enviar':'Próximo')+'</button></div>';
+ app.innerHTML='<h1>'+p.q+(p.opc?'':' <span class="r">*</span>')+'</h1>'+(p.s?'<p class="s">'+p.s+'</p>':'')+campo+'<div class="err" id="er"></div><div class="nav"><button class="ant" id="an">Anterior</button><button class="prox" id="nx">'+(i===P.length-1?'Enviar':'Próximo')+'</button></div>';
  const f=document.getElementById('f'); if(f){f.focus();f.onkeydown=e=>{if(e.key==='Enter'&&p.t!=='area'){e.preventDefault();ir()}}}
  app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{R[p.k]=p.o[+b.dataset.j];app.querySelectorAll('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
  document.getElementById('an').onclick=()=>{if(f)R[p.k]=f.value;i=Math.max(0,i-1);tela()};document.getElementById('nx').onclick=ir;}
@@ -50,9 +52,9 @@ async function ir(){const p=P[i],f=document.getElementById('f');
  if(f){R[p.k]=f.value;const ok=p.v(f.value);if(ok!==true)return erro(ok)}else if(!R[p.k])return erro('Escolha uma opção.');
  if(i<P.length-1){i++;return tela()}
  const bt=document.getElementById('nx');bt.disabled=true;bt.textContent='Enviando…';
- try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:R.email.trim(),instagram:R.instagram.trim(),negocio:R.negocio.trim(),faturamento:R.faturamento,call:R.call,origem:new URLSearchParams(location.search).get('o')||'manychat-maquina'})});
+ try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:R.email.trim(),instagram:R.instagram.trim(),negocio:R.negocio.trim(),faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
   if(!r.ok)throw 0}catch(e){bt.disabled=false;bt.textContent='Enviar';return erro('Não conseguimos enviar. Confira a internet e tente de novo.')}
  pb.style.width='100%';const nome=esc(R.nome.trim().split(/\s+/)[0]);
- app.innerHTML='<div class="fim"><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">O guia completo da máquina, com as 10 peças e os prompts.</p><a class="btn" href="'+GUIA+'">Abrir o guia</a>'+(R.call==='Sim, quero hoje'?'<p class="s" style="margin-top:18px">E como você quer conversar hoje: vou te chamar no WhatsApp que você deixou.</p>':'')+'</div>';}
+ app.innerHTML='<div class="fim"><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+'</a>'+(R.call==='Sim, quero hoje'?'<p class="s" style="margin-top:18px">E como você quer conversar hoje: vou te chamar no WhatsApp que você deixou.</p>':'')+'</div>';}
 tela();
 </script></body></html>
