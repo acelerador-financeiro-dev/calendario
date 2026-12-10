@@ -1,65 +1,81 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Máquina de Conteúdo · César Karam</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#161516;--card:#222022;--line:#363336;--t:#28D4CE;--o:#D97757;--txt:#F3F1F2;--mut:#A9A5A8}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font:17px/1.5 "Hanken Grotesk",sans-serif;min-height:100vh}
-.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--t);transition:width .3s}
-.w{max-width:560px;margin:0 auto;padding:28px 20px 40px}
-.logo{font:400 30px Anton;text-transform:uppercase;letter-spacing:.01em;margin-bottom:34px}.logo em{font-style:normal;color:var(--t)}
-h1{font:800 24px/1.3 "Hanken Grotesk";margin-bottom:8px}h1 .r{color:var(--o)}
-.s{color:var(--mut);font-size:15px;margin-bottom:18px}
-input,textarea{width:100%;background:var(--card);border:1.5px solid var(--line);color:var(--txt);font:500 17px "Hanken Grotesk";padding:15px;border-radius:10px}
-input:focus,textarea:focus{outline:none;border-color:var(--t)}textarea{min-height:96px;resize:vertical}
-.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--txt);font:600 16px "Hanken Grotesk";padding:14px 16px;border-radius:10px;margin-bottom:10px;cursor:pointer}
-.op i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);flex:none}.op.on{border-color:var(--t)}.op.on i{border:5px solid var(--t)}
-.nav{display:flex;gap:10px;margin-top:22px}.nav button{border:0;border-radius:10px;font:800 16px "Hanken Grotesk";padding:15px 18px;cursor:pointer}
-.ant{background:var(--card);color:var(--txt);border:1.5px solid var(--line)!important}.prox{flex:1;background:var(--t);color:#161516}
-.err{margin-top:12px;background:#3a1f1f;border:1px solid #6b2e2e;color:#ffb4ab;font-size:14px;padding:10px 12px;border-radius:8px;display:none}
-.fim .btn{display:block;text-align:center;background:var(--t);color:#161516;font:800 17px "Hanken Grotesk";padding:16px;border-radius:10px;text-decoration:none;margin-top:18px}
-.selo{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1.5px solid var(--t);border-radius:10px;padding:12px 16px;margin-top:6px}.selo b{font:800 20px "Hanken Grotesk";color:var(--t)}.selo span{color:var(--txt);font-weight:600}
-.lab{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}
-.rod{font-size:12px;color:var(--mut);margin-top:26px}
-</style></head><body><div class="bar"><i id="pb"></i></div><div class="w">
-<div class="logo">Máquina de <em>Conteúdo</em></div>
+:root{--bg:#121213;--card:#1c1b1d;--card2:#232225;--line:#2f2d31;--t:#28D4CE;--td:rgba(40,212,206,.12);--txt:#F4F2F3;--mut:#a3a0a5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(120% 60% at 50% -10%,rgba(40,212,206,.10),transparent 60%),var(--bg);color:var(--txt);font:17px/1.5 "Hanken Grotesk",sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+.w{max-width:520px;margin:0 auto;padding:22px 20px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--t)}
+.top b{display:block;font-size:15px;font-weight:800;line-height:1.2}.top span{font-size:13px;color:var(--mut)}
+.logo{margin-left:auto;font:400 15px/1 Anton;text-transform:uppercase;letter-spacing:.02em;text-align:right}.logo em{font-style:normal;color:var(--t);display:block}
+.prog{margin:22px 0 26px;display:none}.prog.on{display:block}
+.prog small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg i{height:5px;border-radius:9px;background:var(--line);transition:background .3s}.seg i.on{background:var(--t)}
+#app{flex:1}
+.fade{animation:f .28s ease}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font:800 27px/1.2 "Hanken Grotesk";letter-spacing:-.01em;margin-bottom:10px}h1 .r{color:var(--t)}
+.s{color:var(--mut);font-size:16px;margin-bottom:18px}
+.hero{margin-top:34px}
+.recebe{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
+.recebe p{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.recebe li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-weight:600;padding:5px 0}
+.recebe li:before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--td) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2328D4CE' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chips span{background:var(--td);color:var(--t);font-weight:800;font-size:14px;padding:7px 12px;border-radius:99px}
+.btn,.prox{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;background:var(--t);color:#0d1414;font:800 18px "Hanken Grotesk";padding:17px;cursor:pointer;text-decoration:none;box-shadow:0 8px 24px rgba(40,212,206,.25)}
+.btn:active,.prox:active{transform:scale(.98)}
+.lab{display:block;font-size:14px;font-weight:700;color:var(--mut);margin:16px 0 7px}
+input{width:100%;background:var(--card);border:1.5px solid var(--line);color:var(--txt);font:600 18px "Hanken Grotesk";padding:16px;border-radius:12px}
+input:focus{outline:none;border-color:var(--t);background:var(--card2)}
+.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--txt);font:700 16.5px/1.3 "Hanken Grotesk";padding:16px 16px;border-radius:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.op i{width:22px;height:22px;border-radius:50%;border:2px solid #57545a;flex:none}
+.op.on{border-color:var(--t);background:var(--td)}.op.on i{border:6px solid var(--t)}
+.nav{margin-top:22px}.ant{display:inline-block;margin-top:14px;background:none;border:0;color:var(--mut);font:600 15px "Hanken Grotesk";cursor:pointer;padding:6px 0}
+.err{margin-top:12px;background:#3a1f1f;border:1px solid #6b2e2e;color:#ffb4ab;font-size:14px;padding:10px 12px;border-radius:10px;display:none}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--td);display:grid;place-items:center;margin:40px 0 18px}
+.rod{font-size:12px;color:var(--mut);margin-top:28px;text-align:center}
+</style></head><body><div class="w">
+<div class="top"><img src="cesar.jpg" alt=""><div><b>César Karam</b><span>@karam.cesar</span></div><div class="logo">Máquina de<em>Conteúdo</em></div></div>
+<div class="prog" id="prog"><small id="pt"></small><div class="seg"><i></i><i></i><i></i><i></i></div></div>
 <div id="app"></div>
-<p class="rod">César Karam · seus dados ficam só com a nossa equipe e servem só pra falar com você sobre a Máquina.</p>
+<p class="rod">Seus dados ficam só com a minha equipe e servem só pra falar com você sobre a Máquina.</p>
 </div>
 <script>
 const URL_SB='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/leads_maquina', K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc';
-const ISCA={maquina:{ar:'ao',intro:'guia completo da minha máquina de conteúdo',sub:'As 10 peças e os prompts pra você copiar e colar no Claude.',url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
- muse:{ar:'aos',intro:'31 comandos do Muse',sub:'Os comandos prontos pra copiar e colar.',url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
+const ISCA={maquina:{titulo:'o guia completo da minha <span class="r">máquina de conteúdo</span>',itens:['As 10 peças da máquina','Os prompts prontos pra colar no Claude','O passo a passo do jeito que eu uso'],url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
+ muse:{titulo:'os <span class="r">31 comandos do Muse</span>',itens:['31 comandos prontos','É só copiar, trocar o que está entre colchetes e colar','Do jeito que eu uso no meu perfil'],url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
 const QS=new URLSearchParams(location.search),PAL=(QS.get('p')||'maquina').toLowerCase(),IS=ISCA[PAL]||ISCA.maquina;
 const P=[
  {k:'intro'},
  {k:'dados',q:'Pra onde eu mando o seu acesso?',campos:[
-   {k:'nome',r:'Nome e sobrenome',t:'text',ph:'Ex.: Maria Silva',ac:'name',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
-   {k:'whatsapp',r:'WhatsApp com DDD',t:'tel',ph:'(31) 99999-9999',ac:'tel',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'}]},
+   {k:'nome',r:'Seu nome e sobrenome',t:'text',ph:'Ex.: Maria Silva',ac:'name',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
+   {k:'whatsapp',r:'Seu WhatsApp com DDD',t:'tel',ph:'(31) 99999-9999',ac:'tel',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'}]},
  {k:'negocio',q:'O que você vende?',o:['Serviço (clínica, consultoria, escritório, agência)','Produto (loja física ou on-line)','Curso, mentoria ou infoproduto','Ainda não tenho negócio','Outro']},
- {k:'faturamento',q:'Qual é o faturamento médio do seu negócio por mês?',o:['Ainda não faturo','Até R$ 10 mil','R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil']},
- {k:'call',q:'Você topa uma conversa hoje pra ver como fica a Máquina de Conteúdo rodando no seu negócio?',o:['Sim, quero hoje','Topo, mas não hoje','Agora não']},
+ {k:'faturamento',q:'Quanto o seu negócio fatura por mês, em média?',o:['Ainda não faturo','Até R$ 10 mil','R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil']},
+ {k:'call',q:'Topa uma conversa pra ver a máquina rodando no seu negócio?',o:['Sim, quero hoje','Topo, mas não hoje','Agora não']},
 ];
-let i=0,R={};const app=document.getElementById('app'),pb=document.getElementById('pb');
+let i=0,R={},env=false;const app=document.getElementById('app'),prog=document.getElementById('prog'),pt=document.getElementById('pt');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function tela(){pb.style.width=(i/(P.length))*100+'%';const p=P[i];
- if(p.campos){app.innerHTML='<h1>'+p.q+' <span class="r">*</span></h1>'+p.campos.map((c,n)=>'<label class="lab">'+c.r+'</label><input id="c'+n+'" type="'+c.t+'" placeholder="'+c.ph+'" autocomplete="'+c.ac+'" value="'+esc(R[c.k]||'')+'">').join('')+'<div class="err" id="er"></div><div class="nav"><button class="ant" id="an">Anterior</button><button class="prox" id="nx">Próximo</button></div>';
-  document.getElementById('c0').focus();p.campos.forEach((c,n)=>{document.getElementById('c'+n).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ir()}}});
+function barra(){const n=i;prog.classList.toggle('on',n>0&&n<P.length);pt.textContent='Pergunta '+n+' de 4';document.querySelectorAll('.seg i').forEach((x,j)=>x.classList.toggle('on',j<n))}
+const voltar='<button class="ant" id="an">← Voltar</button>';
+function tela(){barra();const p=P[i];app.className='fade';void app.offsetWidth;
+ if(p.k==='intro'){app.innerHTML='<div class="hero"><h1>Receba grátis '+IS.titulo+'</h1><div class="recebe"><p>O que você recebe</p><ul>'+IS.itens.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="chips"><span>4 perguntas</span><span>menos de 1 minuto</span><span>grátis</span></div><button class="prox" id="nx">Liberar meu acesso →</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
+ if(p.campos){app.innerHTML='<h1>'+p.q+'</h1>'+p.campos.map((c,n)=>'<label class="lab" for="c'+n+'">'+c.r+'</label><input id="c'+n+'" type="'+c.t+'" placeholder="'+c.ph+'" autocomplete="'+c.ac+'"'+(c.t==='tel'?' inputmode="tel"':'')+' value="'+esc(R[c.k]||'')+'">').join('')+'<div class="err" id="er"></div><div class="nav"><button class="prox" id="nx">Continuar →</button>'+voltar+'</div>';
+  p.campos.forEach((c,n)=>{document.getElementById('c'+n).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ir()}}});
   document.getElementById('an').onclick=()=>{p.campos.forEach((c,n)=>R[c.k]=document.getElementById('c'+n).value);i=Math.max(0,i-1);tela()};document.getElementById('nx').onclick=ir;return}
- if(p.k==='intro'){app.innerHTML='<h1>Preencha pra receber o acesso gratuito '+IS.ar+' <span class="r">'+IS.intro+'</span></h1><p class="s">'+IS.sub+'</p><div class="selo"><b>4 perguntas</b><span>menos de 1 minuto</span></div><div class="nav"><button class="prox" id="nx">Começar</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
- let campo=p.o?p.o.map((o,j)=>'<button class="op'+(R[p.k]===o?' on':'')+'" data-j="'+j+'"><i></i>'+esc(o)+'</button>').join(''):(p.t==='area'?'<textarea id="f" placeholder="'+(p.ph||'')+'">'+esc(R[p.k]||'')+'</textarea>':'<input id="f" type="'+p.t+'" placeholder="'+p.ph+'" value="'+esc(R[p.k]||'')+'" autocomplete="'+({nome:'name',whatsapp:'tel',email:'email'}[p.k]||'off')+'">');
- app.innerHTML='<h1>'+p.q+(p.opc?'':' <span class="r">*</span>')+'</h1>'+(p.s?'<p class="s">'+p.s+'</p>':'')+campo+'<div class="err" id="er"></div><div class="nav"><button class="ant" id="an">Anterior</button><button class="prox" id="nx">'+(i===P.length-1?'Enviar':'Próximo')+'</button></div>';
- const f=document.getElementById('f'); if(f){f.focus();f.onkeydown=e=>{if(e.key==='Enter'&&p.t!=='area'){e.preventDefault();ir()}}}
- app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{R[p.k]=p.o[+b.dataset.j];app.querySelectorAll('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
- document.getElementById('an').onclick=()=>{if(f)R[p.k]=f.value;i=Math.max(0,i-1);tela()};document.getElementById('nx').onclick=ir;}
+ app.innerHTML='<h1>'+p.q+'</h1><p class="s">Toque na opção.</p>'+p.o.map((o,j)=>'<button class="op'+(R[p.k]===o?' on':'')+'" data-j="'+j+'"><i></i>'+esc(o)+'</button>').join('')+'<div class="err" id="er"></div>'+voltar;
+ app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(env)return;R[p.k]=p.o[+b.dataset.j];app.querySelectorAll('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on');setTimeout(ir,220)});
+ document.getElementById('an').onclick=()=>{i=Math.max(0,i-1);tela()};}
 function erro(m){const e=document.getElementById('er');e.textContent=m;e.style.display='block'}
-async function ir(){const p=P[i],f=document.getElementById('f');
+async function ir(){const p=P[i];
  if(p.campos){for(const [n,c] of p.campos.entries()){R[c.k]=document.getElementById('c'+n).value;const ok=c.v(R[c.k]);if(ok!==true)return erro(ok)}}
- else if(f){R[p.k]=f.value;const ok=p.v(f.value);if(ok!==true)return erro(ok)}else if(!R[p.k])return erro('Escolha uma opção.');
+ else if(!R[p.k])return erro('Escolha uma opção.');
  if(i<P.length-1){i++;return tela()}
- const bt=document.getElementById('nx');bt.disabled=true;bt.textContent='Enviando…';
- try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:'',instagram:'',negocio:R.negocio.trim(),faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
-  if(!r.ok)throw 0}catch(e){bt.disabled=false;bt.textContent='Enviar';return erro('Não conseguimos enviar. Confira a internet e tente de novo.')}
- pb.style.width='100%';const nome=esc(R.nome.trim().split(/\s+/)[0]);
- app.innerHTML='<div class="fim"><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+'</a>'+(R.call==='Sim, quero hoje'?'<p class="s" style="margin-top:18px">E como você quer conversar hoje: vou te chamar no WhatsApp que você deixou.</p>':'')+'</div>';}
+ env=true;app.querySelectorAll('.op').forEach(b=>b.disabled=true);
+ try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:'',instagram:'',negocio:R.negocio,faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
+  if(!r.ok)throw 0}catch(e){env=false;app.querySelectorAll('.op').forEach(b=>b.disabled=false);return erro('Não consegui enviar. Confira a internet e toque de novo.')}
+ i=P.length;barra();const nome=esc(R.nome.trim().split(/\s+/)[0]);app.className='fade';
+ app.innerHTML='<div class="ok"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#28D4CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+' →</a>'+(R.call==='Sim, quero hoje'?'<p class="s" style="margin-top:18px">E como você quer conversar hoje: vou te chamar no WhatsApp que você deixou.</p>':'');}
 tela();
 </script></body></html>
