@@ -28,5 +28,22 @@ summary{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14p
 <details class="aula"><summary><span class="n">6</span><span class="t"><b>As 5 Partes da Identidade</b><small>A identidade dividida em 5 partes, pra cê olhar pra cada uma delas na sua vida.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula08.mp4"></video></div></details>
 <details class="aula"><summary><span class="n">7</span><span class="t"><b>Declaração de Objetivos</b><small>O fechamento do módulo: a declaração dos seus objetivos.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula09.mp4"></video></div></details>
 
-<section class="oferta"><h2>Depois da cabeça vem a prática: aprender a investir</h2><p>Essas 9 aulas fazem parte do Acelerador de Investimentos. Só que crença sozinha não põe dinheiro pra render. O curso completo segue daqui: inteligência financeira, como aumentar os aportes, renda fixa, ações, fundos imobiliários, investir fora do Brasil e a montagem da sua carteira. De bônus, imposto de renda e milhas.</p><a class="btn" href="https://pay.hotmart.com/K57949849T?off=kqrt50bu">Quero o curso completo</a><p class="rod">R$ 497 ou em até 12x. Garantia de 7 dias pela Hotmart: não gostou, pede o dinheiro de volta.</p></section>
-</div></body></html>
+<section class="oferta"><h2>Depois da cabeça vem a prática: aprender a investir</h2><p>Essas 7 aulas fazem parte do Acelerador de Investimentos. Só que crença sozinha não põe dinheiro pra render. O curso completo segue daqui: inteligência financeira, como aumentar os aportes, renda fixa, ações, fundos imobiliários, investir fora do Brasil e a montagem da sua carteira. De bônus, imposto de renda e milhas.</p><a class="btn" href="https://pay.hotmart.com/K57949849T?off=kqrt50bu">Quero o curso completo</a><p class="rod">R$ 497 ou em até 12x. Garantia de 7 dias pela Hotmart: não gostou, pede o dinheiro de volta.</p></section>
+</div>
+<script>
+// 10/12 tarefa 1 do plano de growth: medir abriu → play por aula → terminou aula → clicou comprar (tabela eventos_funil, só insere).
+(function(){
+var U='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/eventos_funil',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc',v='';
+try{v=localStorage.getItem('af_vis')||'';if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('af_vis',v);}}catch(_){v='s'+Math.random().toString(36).slice(2,10);}
+var o=(new URLSearchParams(location.search).get('p')||document.referrer.split('/')[2]||'direto').slice(0,60);
+function ev(e,a){try{fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({pagina:'semente',evento:e,aula:a||null,visitante:v,origem:o})});}catch(_){}}
+ev('abriu');
+document.querySelectorAll('.aula video').forEach(function(vd,i){
+  var a=String(i+1),p=0,f=0;
+  vd.addEventListener('play',function(){if(!p){p=1;ev('play',a);}});
+  vd.addEventListener('timeupdate',function(){if(!f&&vd.duration&&vd.currentTime/vd.duration>=0.9){f=1;ev('terminou',a);}});
+});
+var b=document.querySelector('.oferta .btn');if(b)b.addEventListener('click',function(){ev('clicou_comprar');});
+})();
+</script>
+</body></html>
