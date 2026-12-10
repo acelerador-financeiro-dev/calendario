@@ -2,7 +2,7 @@
 <title>Máquina de Conteúdo · César Karam</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#161516;--card:#222022;--line:#363336;--t:#28D4CE;--o:#D97757;--txt:#F3F1F2;--mut:#A9A5A8}
+:root{--bg:#161516;--card:#222022;--line:#363336;--t:#D97757;--o:#D97757;--txt:#F3F1F2;--mut:#A9A5A8}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font:17px/1.5 "Hanken Grotesk",sans-serif;min-height:100vh}
 .bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--t);transition:width .3s}
 .w{max-width:560px;margin:0 auto;padding:28px 20px 40px}
@@ -17,6 +17,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--t)}textarea{min-heigh
 .ant{background:var(--card);color:var(--txt);border:1.5px solid var(--line)!important}.prox{flex:1;background:var(--t);color:#161516}
 .err{margin-top:12px;background:#3a1f1f;border:1px solid #6b2e2e;color:#ffb4ab;font-size:14px;padding:10px 12px;border-radius:8px;display:none}
 .fim .btn{display:block;text-align:center;background:var(--t);color:#161516;font:800 17px "Hanken Grotesk";padding:16px;border-radius:10px;text-decoration:none;margin-top:18px}
+.selo{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1.5px solid var(--t);border-radius:10px;padding:12px 16px;margin-top:6px}.selo b{font:800 20px "Hanken Grotesk";color:var(--t)}.selo span{color:var(--txt);font-weight:600}
+.lab{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}
 .rod{font-size:12px;color:var(--mut);margin-top:26px}
 </style></head><body><div class="bar"><i id="pb"></i></div><div class="w">
 <div class="logo">Máquina de <em>Conteúdo</em></div>
@@ -25,15 +27,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--t)}textarea{min-heigh
 </div>
 <script>
 const URL_SB='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/leads_maquina', K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc';
-const ISCA={maquina:{ar:'ao',intro:'guia completo da minha máquina de conteúdo',sub:'As 10 peças e os prompts pra você copiar e colar no Claude. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
- muse:{ar:'aos',intro:'31 comandos do Muse',sub:'Os comandos prontos pra copiar e colar. Leva 1 minuto.',url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
+const ISCA={maquina:{ar:'ao',intro:'guia completo da minha máquina de conteúdo',sub:'As 10 peças e os prompts pra você copiar e colar no Claude.',url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
+ muse:{ar:'aos',intro:'31 comandos do Muse',sub:'Os comandos prontos pra copiar e colar.',url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
 const QS=new URLSearchParams(location.search),PAL=(QS.get('p')||'maquina').toLowerCase(),IS=ISCA[PAL]||ISCA.maquina;
 const P=[
  {k:'intro'},
- {k:'nome',q:'Qual é o seu nome e sobrenome?',t:'text',ph:'Ex.: Maria Silva',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
- {k:'whatsapp',q:'Qual é o seu WhatsApp?',s:'Com DDD. É por ele que eu vou falar com você.',t:'tel',ph:'(31) 99999-9999',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'},
- {k:'email',q:'Qual é o seu melhor e-mail?',s:'Opcional. Se preferir, é só tocar em Próximo.',opc:1,t:'email',ph:'voce@email.com',v:x=>!x.trim()||/^\S+@\S+\.\S+$/.test(x.trim())||'Digite um e-mail válido ou deixe em branco.'},
- {k:'instagram',q:'Qual é o @ do Instagram ou o site do seu negócio?',s:'Se não tiver, escreva "não tenho".',t:'text',ph:'@seunegocio',v:x=>x.trim().length>=2||'Preencha ou escreva "não tenho".'},
+ {k:'dados',q:'Pra onde eu mando o seu acesso?',campos:[
+   {k:'nome',r:'Nome e sobrenome',t:'text',ph:'Ex.: Maria Silva',ac:'name',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
+   {k:'whatsapp',r:'WhatsApp com DDD',t:'tel',ph:'(31) 99999-9999',ac:'tel',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'}]},
  {k:'negocio',q:'O que você vende?',o:['Serviço (clínica, consultoria, escritório, agência)','Produto (loja física ou on-line)','Curso, mentoria ou infoproduto','Ainda não tenho negócio','Outro']},
  {k:'faturamento',q:'Qual é o faturamento médio do seu negócio por mês?',o:['Ainda não faturo','Até R$ 10 mil','R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil']},
  {k:'call',q:'Você topa uma conversa hoje pra ver como fica a Máquina de Conteúdo rodando no seu negócio?',o:['Sim, quero hoje','Topo, mas não hoje','Agora não']},
@@ -41,7 +42,10 @@ const P=[
 let i=0,R={};const app=document.getElementById('app'),pb=document.getElementById('pb');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tela(){pb.style.width=(i/(P.length))*100+'%';const p=P[i];
- if(p.k==='intro'){app.innerHTML='<h1>Preencha pra receber o acesso gratuito '+IS.ar+' <span class="r">'+IS.intro+'</span></h1><p class="s">'+IS.sub+'</p><div class="nav"><button class="prox" id="nx">Começar</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
+ if(p.campos){app.innerHTML='<h1>'+p.q+' <span class="r">*</span></h1>'+p.campos.map((c,n)=>'<label class="lab">'+c.r+'</label><input id="c'+n+'" type="'+c.t+'" placeholder="'+c.ph+'" autocomplete="'+c.ac+'" value="'+esc(R[c.k]||'')+'">').join('')+'<div class="err" id="er"></div><div class="nav"><button class="ant" id="an">Anterior</button><button class="prox" id="nx">Próximo</button></div>';
+  document.getElementById('c0').focus();p.campos.forEach((c,n)=>{document.getElementById('c'+n).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ir()}}});
+  document.getElementById('an').onclick=()=>{p.campos.forEach((c,n)=>R[c.k]=document.getElementById('c'+n).value);i=Math.max(0,i-1);tela()};document.getElementById('nx').onclick=ir;return}
+ if(p.k==='intro'){app.innerHTML='<h1>Preencha pra receber o acesso gratuito '+IS.ar+' <span class="r">'+IS.intro+'</span></h1><p class="s">'+IS.sub+'</p><div class="selo"><b>4 perguntas</b><span>menos de 1 minuto</span></div><div class="nav"><button class="prox" id="nx">Começar</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
  let campo=p.o?p.o.map((o,j)=>'<button class="op'+(R[p.k]===o?' on':'')+'" data-j="'+j+'"><i></i>'+esc(o)+'</button>').join(''):(p.t==='area'?'<textarea id="f" placeholder="'+(p.ph||'')+'">'+esc(R[p.k]||'')+'</textarea>':'<input id="f" type="'+p.t+'" placeholder="'+p.ph+'" value="'+esc(R[p.k]||'')+'" autocomplete="'+({nome:'name',whatsapp:'tel',email:'email'}[p.k]||'off')+'">');
  app.innerHTML='<h1>'+p.q+(p.opc?'':' <span class="r">*</span>')+'</h1>'+(p.s?'<p class="s">'+p.s+'</p>':'')+campo+'<div class="err" id="er"></div><div class="nav"><button class="ant" id="an">Anterior</button><button class="prox" id="nx">'+(i===P.length-1?'Enviar':'Próximo')+'</button></div>';
  const f=document.getElementById('f'); if(f){f.focus();f.onkeydown=e=>{if(e.key==='Enter'&&p.t!=='area'){e.preventDefault();ir()}}}
@@ -49,10 +53,11 @@ function tela(){pb.style.width=(i/(P.length))*100+'%';const p=P[i];
  document.getElementById('an').onclick=()=>{if(f)R[p.k]=f.value;i=Math.max(0,i-1);tela()};document.getElementById('nx').onclick=ir;}
 function erro(m){const e=document.getElementById('er');e.textContent=m;e.style.display='block'}
 async function ir(){const p=P[i],f=document.getElementById('f');
- if(f){R[p.k]=f.value;const ok=p.v(f.value);if(ok!==true)return erro(ok)}else if(!R[p.k])return erro('Escolha uma opção.');
+ if(p.campos){for(const [n,c] of p.campos.entries()){R[c.k]=document.getElementById('c'+n).value;const ok=c.v(R[c.k]);if(ok!==true)return erro(ok)}}
+ else if(f){R[p.k]=f.value;const ok=p.v(f.value);if(ok!==true)return erro(ok)}else if(!R[p.k])return erro('Escolha uma opção.');
  if(i<P.length-1){i++;return tela()}
  const bt=document.getElementById('nx');bt.disabled=true;bt.textContent='Enviando…';
- try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:R.email.trim(),instagram:R.instagram.trim(),negocio:R.negocio.trim(),faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
+ try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:'',instagram:'',negocio:R.negocio.trim(),faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
   if(!r.ok)throw 0}catch(e){bt.disabled=false;bt.textContent='Enviar';return erro('Não conseguimos enviar. Confira a internet e tente de novo.')}
  pb.style.width='100%';const nome=esc(R.nome.trim().split(/\s+/)[0]);
  app.innerHTML='<div class="fim"><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+'</a>'+(R.call==='Sim, quero hoje'?'<p class="s" style="margin-top:18px">E como você quer conversar hoje: vou te chamar no WhatsApp que você deixou.</p>':'')+'</div>';}
