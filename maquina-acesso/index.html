@@ -31,7 +31,7 @@ const QS=new URLSearchParams(location.search),PAL=(QS.get('p')||'maquina').toLow
 const P=[
  {k:'intro'},
  {k:'nome',q:'Qual é o seu nome e sobrenome?',t:'text',ph:'Ex.: Maria Silva',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
- {k:'whatsapp',q:'Qual é o seu WhatsApp?',s:'Com DDD. É por ele que a gente vai falar com você.',t:'tel',ph:'(31) 99999-9999',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'},
+ {k:'whatsapp',q:'Qual é o seu WhatsApp?',s:'Com DDD. É por ele que eu vou falar com você.',t:'tel',ph:'(31) 99999-9999',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'},
  {k:'email',q:'Qual é o seu melhor e-mail?',s:'Opcional. Se preferir, é só tocar em Próximo.',opc:1,t:'email',ph:'voce@email.com',v:x=>!x.trim()||/^\S+@\S+\.\S+$/.test(x.trim())||'Digite um e-mail válido ou deixe em branco.'},
  {k:'instagram',q:'Qual é o @ do Instagram ou o site do seu negócio?',s:'Se não tiver, escreva "não tenho".',t:'text',ph:'@seunegocio',v:x=>x.trim().length>=2||'Preencha ou escreva "não tenho".'},
  {k:'negocio',q:'O que você vende?',o:['Serviço (clínica, consultoria, escritório, agência)','Produto (loja física ou on-line)','Curso, mentoria ou infoproduto','Ainda não tenho negócio','Outro']},
