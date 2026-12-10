@@ -34,6 +34,7 @@ input:focus{outline:none;border-color:var(--t);background:var(--card2)}
 .nav{margin-top:22px}.ant{display:inline-block;margin-top:14px;background:none;border:0;color:var(--mut);font:600 15px "Hanken Grotesk";cursor:pointer;padding:6px 0}
 .err{margin-top:12px;background:#3a1f1f;border:1px solid #6b2e2e;color:#ffb4ab;font-size:14px;padding:10px 12px;border-radius:10px;display:none}
 .ok{width:64px;height:64px;border-radius:50%;background:var(--td);display:grid;place-items:center;margin:40px 0 18px}
+.zap{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;border:1.5px solid #25D366;color:#25D366;border-radius:14px;font:800 16.5px "Hanken Grotesk";padding:15px;text-decoration:none}
 .rod{font-size:12px;color:var(--mut);margin-top:28px;text-align:center}
 </style></head><body><div class="w">
 <div class="top"><img src="cesar.jpg" alt=""><div><b>César Karam</b><span>@karam.cesar</span></div><div class="logo">Máquina de<em>Conteúdo</em></div></div>
@@ -43,8 +44,9 @@ input:focus{outline:none;border-color:var(--t);background:var(--card2)}
 </div>
 <script>
 const URL_SB='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/leads_maquina', K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc';
-const ISCA={maquina:{titulo:'o guia completo da minha <span class="r">máquina de conteúdo</span>',itens:['As 10 peças da máquina','Os prompts prontos pra colar no Claude','O passo a passo do jeito que eu uso'],url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia'},
- muse:{titulo:'os <span class="r">31 comandos do Muse</span>',itens:['31 comandos prontos','É só copiar, trocar o que está entre colchetes e colar','Do jeito que eu uso no meu perfil'],url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos'}};
+const ISCA={maquina:{titulo:'o guia completo da minha <span class="r">máquina de conteúdo</span>',itens:['As 10 peças da máquina','Os prompts prontos pra colar no Claude','O passo a passo do jeito que eu uso'],url:'https://acelerador-financeiro-dev.github.io/calendario/guia-maquina/',fim:'O guia completo da máquina, com as 10 peças e os prompts.',bt:'Abrir o guia',zap:'o guia da máquina'},
+ muse:{titulo:'os <span class="r">31 comandos do Muse</span>',itens:['31 comandos prontos','É só copiar, trocar o que está entre colchetes e colar','Do jeito que eu uso no meu perfil'],url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos',zap:'os 31 comandos do Muse'}};
+const QUENTE=['R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil'];
 const QS=new URLSearchParams(location.search),PAL=(QS.get('p')||'maquina').toLowerCase(),IS=ISCA[PAL]||ISCA.maquina;
 const P=[
  {k:'intro'},
@@ -77,6 +79,6 @@ async function ir(){const p=P[i];
  try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:'',instagram:R.instagram.trim(),negocio:R.negocio,faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
   if(!r.ok)throw 0}catch(e){env=false;app.querySelectorAll('.op').forEach(b=>b.disabled=false);return erro('Não consegui enviar. Confira a internet e toque de novo.')}
  i=P.length;barra();const nome=esc(R.nome.trim().split(/\s+/)[0]);app.className='fade';
- app.innerHTML='<div class="ok"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#28D4CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+' →</a>'+(R.call==='Sim, quero hoje'?'<p class="s" style="margin-top:18px">E como você quer conversar hoje: vou te chamar no WhatsApp que você deixou.</p>':'');}
+ app.innerHTML='<div class="ok"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#28D4CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+' →</a>'+(QUENTE.includes(R.faturamento)?'<a class="zap" href="https://wa.me/553120940331?text='+encodeURIComponent('Oi! Acabei de pegar '+IS.zap+' e quero falar com um especialista.')+'">Falar com um especialista no WhatsApp</a>':'');}
 tela();
 </script></body></html>
