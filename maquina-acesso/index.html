@@ -50,7 +50,8 @@ const P=[
  {k:'intro'},
  {k:'dados',q:'Pra onde eu mando o seu acesso?',campos:[
    {k:'nome',r:'Seu nome e sobrenome',t:'text',ph:'Ex.: Maria Silva',ac:'name',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
-   {k:'whatsapp',r:'Seu WhatsApp com DDD',t:'tel',ph:'(31) 99999-9999',ac:'tel',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'}]},
+   {k:'whatsapp',r:'Seu WhatsApp com DDD',t:'tel',ph:'(31) 99999-9999',ac:'tel',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'},
+   {k:'instagram',r:'@ do Instagram do seu negócio',t:'text',ph:'@seunegocio',ac:'off',v:x=>x.replace(/[@\s]/g,'').length>=2||'Digite o @ do Instagram (ou "não tenho").'}]},
  {k:'negocio',q:'O que você vende?',o:['Serviço (clínica, consultoria, escritório, agência)','Produto (loja física ou on-line)','Curso, mentoria ou infoproduto','Ainda não tenho negócio','Outro']},
  {k:'faturamento',q:'Quanto o seu negócio fatura por mês, em média?',o:['Ainda não faturo','Até R$ 10 mil','R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil']},
  {k:'call',q:'Topa uma conversa pra ver a máquina rodando no seu negócio?',o:['Sim, quero hoje','Topo, mas não hoje','Agora não']},
@@ -73,7 +74,7 @@ async function ir(){const p=P[i];
  else if(!R[p.k])return erro('Escolha uma opção.');
  if(i<P.length-1){i++;return tela()}
  env=true;app.querySelectorAll('.op').forEach(b=>b.disabled=true);
- try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:'',instagram:'',negocio:R.negocio,faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
+ try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:'',instagram:R.instagram.trim(),negocio:R.negocio,faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
   if(!r.ok)throw 0}catch(e){env=false;app.querySelectorAll('.op').forEach(b=>b.disabled=false);return erro('Não consegui enviar. Confira a internet e toque de novo.')}
  i=P.length;barra();const nome=esc(R.nome.trim().split(/\s+/)[0]);app.className='fade';
  app.innerHTML='<div class="ok"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#28D4CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+' →</a>'+(R.call==='Sim, quero hoje'?'<p class="s" style="margin-top:18px">E como você quer conversar hoje: vou te chamar no WhatsApp que você deixou.</p>':'');}
