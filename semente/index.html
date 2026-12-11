@@ -5,45 +5,123 @@
 :root{--bg:#0b0d0c;--papel:#141816;--linha:#252b28;--tinta:#eef3f0;--suave:#a3b0a9;--verde:#00EB8F}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.55 Inter,system-ui,sans-serif}
 .w{max-width:760px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left)) 60px}
-.logo{height:34px;display:block;margin:4px 0 22px}
+.logo{height:34px;display:block;margin:4px 0 20px}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
-.sub{color:var(--suave);margin:0 0 6px}.dica{color:var(--verde);font-weight:600;font-size:14px;margin:0 0 20px}
+.sub{color:var(--suave);margin:0 0 14px}
+.presente{border:1.5px solid var(--verde);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-weight:600}
+.presente::before{content:"🎁 "}
+.dica{color:var(--verde);font-weight:600;font-size:14px;margin:0 0 16px}
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin:0 0 6px}
+.barra p{margin:0 0 6px;font-size:14px;color:var(--suave)}.barra p b{color:var(--tinta)}
+.trilho{height:8px;border-radius:8px;background:var(--linha);overflow:hidden}.trilho i{display:block;height:100%;width:0;background:var(--verde);transition:width .4s}
 .aula{background:var(--papel);border:1px solid var(--linha);border-radius:12px;margin:0 0 10px;overflow:hidden}
-summary{list-style:none;display:flex;gap:12px;align-items:flex-start;padding:14px;cursor:pointer}summary::-webkit-details-marker{display:none}
-.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--verde);color:#000;font-weight:800;display:grid;place-items:center}
-.t b{display:block}.t small{color:var(--suave);font-size:14px}
-.vid{position:relative;aspect-ratio:16/9;background:#000}.vid video,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.oferta{margin-top:28px;border:2px solid var(--verde);border-radius:14px;padding:20px;background:var(--papel)}
-.oferta h2{margin:0 0 8px;font-size:22px;text-wrap:balance}.oferta p{margin:0 0 14px;color:var(--suave)}
+.aula.feita{border-color:color-mix(in srgb,var(--verde) 45%,var(--linha))}
+.cab{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:flex-start;padding:14px;cursor:pointer}
+.cab:focus-visible{outline:2px solid var(--verde);outline-offset:-2px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--linha);color:var(--tinta);font-weight:800;display:grid;place-items:center}
+.feita .num{background:var(--verde);color:#000}.feita .num{font-size:0}.feita .num::after{content:"✓";font-size:16px}
+.t b{display:block}.t small{display:block;color:var(--suave);font-size:14px;margin-top:2px}.t em{font-style:normal;font-size:13px;color:var(--verde);font-weight:600}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid video{position:absolute;inset:0;width:100%;height:100%}
+.vel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 14px;font-size:13px;color:var(--suave)}
+.vel button{background:var(--linha);color:var(--tinta);border:0;border-radius:6px;padding:6px 10px;font:600 13px Inter;cursor:pointer}
+.vel button.on{background:var(--verde);color:#000}
+.prox{display:block;width:calc(100% - 28px);margin:0 14px 14px;background:var(--verde);color:#000;border:0;border-radius:10px;padding:13px;font:800 16px Inter;cursor:pointer}
+.bloco{margin:20px 0;border-radius:14px;padding:18px 20px;background:var(--papel)}
+.meio{border:1px solid var(--linha)}.meio h2{font-size:19px;margin:0 0 6px}.meio p{margin:0 0 12px;color:var(--suave)}
+.meio a{color:var(--verde);font-weight:700}
+.oferta,.fim{border:2px solid var(--verde)}
+.oferta h2,.fim h2{margin:0 0 8px;font-size:22px;text-wrap:balance}.oferta p,.fim p{margin:0 0 14px;color:var(--suave)}
 .btn{display:block;text-align:center;background:var(--verde);color:#000;font-weight:800;text-decoration:none;padding:15px;border-radius:10px;font-size:17px}
 .rod{font-size:13px;color:var(--suave);margin:10px 0 0;text-align:center}
+.cupom{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 14px}
+.cupom code{font:800 22px/1 ui-monospace,monospace;letter-spacing:.08em;border:2px dashed var(--verde);border-radius:8px;padding:10px 14px}
+.cupom button{background:var(--linha);color:var(--tinta);border:0;border-radius:8px;padding:10px 12px;font:600 14px Inter;cursor:pointer}
 </style></head><body><div class="w">
 <img class="logo" src="logo.png" alt="Acelerador Financeiro">
-<h1>Seu treinamento tá liberado. Começa pela aula 1.</h1><p class="sub">São 7 aulas, cerca de 4 horas, sobre dinheiro, crenças e identidade com base na Bíblia. Cê assiste aqui mesmo, sem cadastro e sem pagar nada.</p><p class="dica">Assiste na ordem. Se precisar, pausa e volta depois.</p>
-<details class="aula" open><summary><span class="n">1</span><span class="t"><b>A Árvore da Liberdade Financeira</b><small>O ponto de partida do módulo: a liberdade financeira explicada pela imagem de uma árvore.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula01.mp4"></video></div></details>
-<details class="aula"><summary><span class="n">2</span><span class="t"><b>O Poder das Crenças</b><small>O que cê acredita sobre dinheiro e o peso que isso tem nas suas decisões.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula02.mp4"></video></div></details>
-<details class="aula"><summary><span class="n">3</span><span class="t"><b>O Poder da Identidade</b><small>A sua identidade: quem cê acredita que é e o que isso tem a ver com o seu dinheiro.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula03.mp4"></video></div></details>
-<details class="aula"><summary><span class="n">4</span><span class="t"><b>O Poder da Repetição</b><small>O tema é repetição: o que cê repete todo dia e o que isso tem a ver com as suas crenças.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula04.mp4"></video></div></details>
-<details class="aula"><summary><span class="n">5</span><span class="t"><b>O Método DADEM</b><small>Aqui eu apresento o método DADEM, que é o método deste módulo.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula05.mp4"></video></div></details>
-<details class="aula"><summary><span class="n">6</span><span class="t"><b>As 5 Partes da Identidade</b><small>A identidade dividida em 5 partes, pra cê olhar pra cada uma delas na sua vida.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula08.mp4"></video></div></details>
-<details class="aula"><summary><span class="n">7</span><span class="t"><b>Declaração de Objetivos</b><small>O fechamento do módulo: a declaração dos seus objetivos.</small></span></summary><div class="vid"><video controls preload="none" playsinline src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula09.mp4"></video></div></details>
+<h1>Suas 7 aulas tão liberadas.</h1><p class="sub">Antes de falar de ação, fundo ou carteira, eu começo pela raiz: o que cê acredita sobre dinheiro.</p>
+<p class="presente">Assistiu as 7 até o fim? No final aparece uma condição especial no curso completo, só pra quem chegou lá.</p>
+<p class="dica">Dica: assiste em 1,5x. As 7 aulas cabem em umas 2h30.</p>
+<div class="barra"><p id="prog"></p><div class="trilho"><i id="trilho"></i></div></div>
+<article class="aula" id="a1" data-n="1">
+<button class="cab" aria-expanded="false"><span class="num">1</span><span class="t"><b>A Árvore da Liberdade Financeira</b><small>O mapa inteiro, da raiz ao fruto, e por que eu perdi o que tinha juntado depois de uma palestra de duas horas, mesmo com a técnica certa.</small><em>37 min</em></span></button>
+<div class="corpo" hidden><div class="vid"><video controls preload="none" playsinline poster="capas/aula1.jpg" src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula01.mp4"></video></div>
+<div class="vel"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.25">1,25x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
+<button class="prox" hidden>Próxima aula →</button></div></article>
+<article class="aula" id="a2" data-n="2">
+<button class="cab" aria-expanded="false"><span class="num">2</span><span class="t"><b>O Poder das Crenças</b><small>Por que ganhar mais não resolve, e de onde vêm as frases sobre dinheiro que cê carrega desde criança.</small><em>22 min</em></span></button>
+<div class="corpo" hidden><div class="vid"><video controls preload="none" playsinline poster="capas/aula2.jpg" src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula02.mp4"></video></div>
+<div class="vel"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.25">1,25x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
+<button class="prox" hidden>Próxima aula →</button></div></article>
+<article class="aula" id="a3" data-n="3">
+<button class="cab" aria-expanded="false"><span class="num">3</span><span class="t"><b>O Poder da Identidade</b><small>As 3 crenças que travam o dinheiro (valor, capacidade e merecimento) e os 4 passos pra trocar cada uma.</small><em>51 min</em></span></button>
+<div class="corpo" hidden><div class="vid"><video controls preload="none" playsinline poster="capas/aula3.jpg" src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula03.mp4"></video></div>
+<div class="vel"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.25">1,25x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
+<button class="prox" hidden>Próxima aula →</button></div></article>
+<article class="aula" id="a4" data-n="4">
+<button class="cab" aria-expanded="false"><span class="num">4</span><span class="t"><b>O Poder da Repetição</b><small>Por que o que cê repete todo dia vira hábito, e a lógica por trás de cada passo do DADEM.</small><em>31 min</em></span></button>
+<div class="corpo" hidden><div class="vid"><video controls preload="none" playsinline poster="capas/aula4.jpg" src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula04.mp4"></video></div>
+<div class="vel"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.25">1,25x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
+<button class="prox" hidden>Próxima aula →</button></div></article>
+<article class="aula" id="a5" data-n="5">
+<button class="cab" aria-expanded="false"><span class="num">5</span><span class="t"><b>O Método DADEM</b><small>A rotina de 20 a 25 minutos por dia, durante 70 dias, com a apostila e a caixinha onde cê guarda a partir de R$ 1.</small><em>50 min</em></span></button>
+<div class="corpo" hidden><div class="vid"><video controls preload="none" playsinline poster="capas/aula5.jpg" src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula05.mp4"></video></div>
+<div class="vel"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.25">1,25x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
+<button class="prox" hidden>Próxima aula →</button></div></article>
+<article class="aula" id="a6" data-n="6">
+<button class="cab" aria-expanded="false"><span class="num">6</span><span class="t"><b>As 5 Partes da Identidade</b><small>As 5 fontes da sua identidade (pais, país, os outros, Deus e você) e qual delas tá recebendo mais energia hoje.</small><em>18 min</em></span></button>
+<div class="corpo" hidden><div class="vid"><video controls preload="none" playsinline poster="capas/aula6.jpg" src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula08.mp4"></video></div>
+<div class="vel"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.25">1,25x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
+<button class="prox" hidden>Próxima aula →</button></div></article>
+<article class="aula" id="a7" data-n="7">
+<button class="cab" aria-expanded="false"><span class="num">7</span><span class="t"><b>Declaração de Objetivos</b><small>A sua declaração em 5 partes (eu sou, eu faço, eu tenho, o porquê e o prazo), ligando o sonho à renda e ao patrimônio.</small><em>14 min</em></span></button>
+<div class="corpo" hidden><div class="vid"><video controls preload="none" playsinline poster="capas/aula7.jpg" src="https://github.com/acelerador-financeiro-dev/minivideos-acelerador/releases/download/semente-aulas/aula09.mp4"></video></div>
+<div class="vel"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.25">1,25x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
+<button class="prox" hidden>Próxima aula →</button></div></article>
 
-<section class="oferta"><h2>Depois da cabeça vem a prática: aprender a investir</h2><p>Essas 7 aulas fazem parte do Acelerador de Investimentos. Só que crença sozinha não põe dinheiro pra render. O curso completo segue daqui: inteligência financeira, como aumentar os aportes, renda fixa, ações, fundos imobiliários, investir fora do Brasil e a montagem da sua carteira. De bônus, imposto de renda e milhas.</p><a class="btn" href="https://pay.hotmart.com/K57949849T?off=kqrt50bu">Quero o curso completo</a><p class="rod">R$ 497 ou em até 12x. Garantia de 7 dias pela Hotmart: não gostou, pede o dinheiro de volta.</p></section>
+<section class="bloco meio" id="meio" hidden><h2>Essas 7 aulas são a raiz da árvore.</h2><p>O curso completo segue pro tronco e pras folhas: organizar o dinheiro, aumentar os aportes e aprender a investir, do zero até a sua carteira.</p><a href="https://pay.hotmart.com/K57949849T?off=kqrt50bu" data-c="meio">Ver o curso completo →</a></section>
+<section class="bloco fim" id="fim" hidden><h2>Cê terminou as 7 aulas. Agora é hora de plantar.</h2><p>A raiz tá feita. Agora vem a prática: inteligência financeira, aportes, renda fixa, ações, fundos imobiliários, investir fora do Brasil e a montagem da sua carteira. Quem te ensina sou eu, analista de investimentos CNPI, consultor patrimonial e consultor CVM. Pra quem chegou até aqui, o Acelerador de Investimentos sai de R$ 497 por R$ 247 com o cupom SEMENTE247. Se o pagamento pedir, é só digitar o cupom.</p>
+<div class="cupom"><code>SEMENTE247</code><button id="copiar">Copiar</button></div>
+<a class="btn" href="https://pay.hotmart.com/K57949849T?off=kqrt50bu&offDiscount=SEMENTE247" data-c="fim">Quero o curso por R$ 247</a></section>
+<section class="bloco oferta" id="oferta"><h2>Depois da raiz vem a prática: aprender a investir.</h2><p>Essas 7 aulas fazem parte do Acelerador de Investimentos. Só que crença sozinha não põe dinheiro pra render. O curso completo segue daqui: inteligência financeira, aumentar os aportes, renda fixa, ações, fundos imobiliários, investir fora do Brasil e montar a sua carteira. De bônus, imposto de renda e milhas. Quem ensina sou eu, analista de investimentos CNPI e consultor CVM.</p><a class="btn" href="https://pay.hotmart.com/K57949849T?off=kqrt50bu" data-c="oferta">Quero o curso completo</a><p class="rod">R$ 497 ou em até 12x. Garantia de 7 dias pela Hotmart: não gostou, pede o dinheiro de volta.</p></section>
 </div>
 <script>
-// 10/12 tarefa 1 do plano de growth: medir abriu → play por aula → terminou aula → clicou comprar (tabela eventos_funil, só insere).
 (function(){
-var U='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/eventos_funil',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc',v='';
+var TOT=7,PROG="{n} de {t} aulas",U='https://pehwcatkqjfhtyqzjiku.supabase.co/rest/v1/eventos_funil',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlaHdjYXRrcWpmaHR5cXpqaWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwOTI3ODIsImV4cCI6MjEwNzY2ODc4Mn0.1l5h8j_v2eTUh_rehzBNiAqn5QKza8pkiyYhQfZswZc',v='',S={feitas:[],pos:{},ult:1};
 try{v=localStorage.getItem('af_vis')||'';if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('af_vis',v);}}catch(_){v='s'+Math.random().toString(36).slice(2,10);}
+try{var x=JSON.parse(localStorage.getItem('af_semente')||'null');if(x&&x.feitas)S=x;}catch(_){}
+function salva(){try{localStorage.setItem('af_semente',JSON.stringify(S));}catch(_){}}
 var o=(new URLSearchParams(location.search).get('p')||document.referrer.split('/')[2]||'direto').slice(0,60);
 function ev(e,a){try{fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({pagina:'semente',evento:e,aula:a||null,visitante:v,origem:o})});}catch(_){}}
 ev('abriu');
-document.querySelectorAll('.aula video').forEach(function(vd,i){
-  var a=String(i+1),p=0,f=0;
-  vd.addEventListener('play',function(){if(!p){p=1;ev('play',a);}});
-  vd.addEventListener('timeupdate',function(){if(!f&&vd.duration&&vd.currentTime/vd.duration>=0.9){f=1;ev('terminou',a);}});
+var cards=[].slice.call(document.querySelectorAll('.aula'));
+function abre(n,tocar){cards.forEach(function(c){var on=+c.dataset.n===n;c.querySelector('.corpo').hidden=!on;c.querySelector('.cab').setAttribute('aria-expanded',on);});
+ S.ult=n;salva();var c=cards[n-1];if(!c)return;c.scrollIntoView({behavior:'smooth',block:'start'});var vd=c.querySelector('video');if(tocar){try{vd.play();}catch(_){}}}
+function pinta(){var n=S.feitas.length;document.getElementById('prog').innerHTML=PROG.replace('{n}','<b>'+n+'</b>').replace('{t}',TOT);
+ document.getElementById('trilho').style.width=(n/TOT*100)+'%';
+ cards.forEach(function(c){c.classList.toggle('feita',S.feitas.indexOf(+c.dataset.n)>=0);});
+ var tudo=n>=TOT;document.getElementById('fim').hidden=!tudo;document.getElementById('oferta').hidden=tudo;
+ document.getElementById('meio').hidden=tudo||n<3;}
+function feita(n){if(S.feitas.indexOf(n)<0){S.feitas.push(n);salva();ev('terminou',String(n));if(S.feitas.length>=TOT)ev('viu_presente');}pinta();}
+var vel=1;try{vel=+localStorage.getItem('af_vel')||1;}catch(_){}
+cards.forEach(function(c){
+ var n=+c.dataset.n,vd=c.querySelector('video'),p=0,prox=c.querySelector('.prox');
+ c.querySelector('.cab').addEventListener('click',function(){var aberto=!c.querySelector('.corpo').hidden;if(aberto){c.querySelector('.corpo').hidden=true;c.querySelector('.cab').setAttribute('aria-expanded',false);}else abre(n,false);});
+ function marcaVel(){c.querySelectorAll('.vel button').forEach(function(b){b.classList.toggle('on',+b.dataset.v===vel);});}
+ c.querySelectorAll('.vel button').forEach(function(b){b.addEventListener('click',function(){vel=+b.dataset.v;try{localStorage.setItem('af_vel',vel);}catch(_){}document.querySelectorAll('video').forEach(function(x){x.playbackRate=vel;});document.querySelectorAll('.aula').forEach(function(a){a.querySelectorAll('.vel button').forEach(function(bb){bb.classList.toggle('on',+bb.dataset.v===vel);});});});});
+ marcaVel();
+ vd.addEventListener('loadedmetadata',function(){vd.playbackRate=vel;var t=S.pos[n];if(t&&t<vd.duration-5)vd.currentTime=t;});
+ vd.addEventListener('play',function(){vd.playbackRate=vel;if(!p){p=1;ev('play',String(n));}});
+ var ult=0;vd.addEventListener('timeupdate',function(){if(!vd.duration)return;var a=Date.now();if(a-ult>5000){ult=a;S.pos[n]=Math.floor(vd.currentTime);salva();}
+  if(vd.currentTime/vd.duration>=0.9&&S.feitas.indexOf(n)<0){feita(n);if(n<TOT)prox.hidden=false;}});
+ vd.addEventListener('ended',function(){feita(n);if(n<TOT){prox.hidden=false;}});
+ prox.addEventListener('click',function(){abre(n+1,true);});
+ if(S.feitas.indexOf(n)>=0&&n<TOT)prox.hidden=false;
 });
-var b=document.querySelector('.oferta .btn');if(b)b.addEventListener('click',function(){ev('clicou_comprar');});
+document.querySelectorAll('[data-c]').forEach(function(a){a.addEventListener('click',function(){ev('clicou_comprar',a.dataset.c);});});
+document.getElementById('copiar').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText('SEMENTE247').then(function(){b.textContent='Copiado';},function(){});}catch(_){}});
+pinta();
+var alvo=S.ult||1;for(var i=1;i<=TOT;i++){if(S.feitas.indexOf(i)<0){alvo=S.pos[S.ult]?S.ult:i;break;}}
+cards.forEach(function(c){var on=+c.dataset.n===alvo;c.querySelector('.corpo').hidden=!on;c.querySelector('.cab').setAttribute('aria-expanded',on);});
 })();
 </script>
 </body></html>
