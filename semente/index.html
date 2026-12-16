@@ -112,6 +112,7 @@ cards.forEach(function(c){
  vd.addEventListener('loadedmetadata',function(){vd.playbackRate=vel;var t=S.pos[n];if(t&&t<vd.duration-5)vd.currentTime=t;});
  vd.addEventListener('play',function(){vd.playbackRate=vel;if(!p){p=1;ev('play',String(n));}});
  var ult=0;vd.addEventListener('timeupdate',function(){if(!vd.duration)return;var a=Date.now();if(a-ult>5000){ult=a;S.pos[n]=Math.floor(vd.currentTime);salva();}
+  var q=Math.floor(vd.currentTime/vd.duration*4)*25;if(q>=25&&q<100&&!(c['q'+q])){c['q'+q]=1;ev('assistiu_'+q,String(n));}
   if(vd.currentTime/vd.duration>=0.9&&S.feitas.indexOf(n)<0){feita(n);if(n<TOT)prox.hidden=false;}});
  vd.addEventListener('ended',function(){feita(n);if(n<TOT){prox.hidden=false;}});
  prox.addEventListener('click',function(){abre(n+1,true);});
