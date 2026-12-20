@@ -39,7 +39,6 @@ h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0 0 10px;text-wrap:bal
 </style></head><body><div class="w">
 <img class="logo" src="logo.png" alt="Acelerador Financeiro">
 <h1>Suas 7 aulas tão liberadas.</h1><p class="sub">Antes de falar de ação, fundo ou carteira, eu começo pela raiz: o que cê acredita sobre dinheiro.</p>
-<p class="presente">Assistiu as 7 até o fim? No final aparece uma condição especial no curso completo, só pra quem chegou lá.</p>
 <p class="dica">Dica: assiste em 1,5x. As 7 aulas cabem em umas 2h30.</p>
 <div class="barra"><p id="prog"></p><div class="trilho"><i id="trilho"></i></div></div>
 <article class="aula" id="a1" data-n="1">
@@ -99,7 +98,7 @@ function abre(n,tocar){cards.forEach(function(c){var on=+c.dataset.n===n;c.query
 function pinta(){var n=S.feitas.length;document.getElementById('prog').innerHTML=PROG.replace('{n}','<b>'+n+'</b>').replace('{t}',TOT);
  document.getElementById('trilho').style.width=(n/TOT*100)+'%';
  cards.forEach(function(c){c.classList.toggle('feita',S.feitas.indexOf(+c.dataset.n)>=0);});
- var tudo=n>=TOT;document.getElementById('fim').hidden=!tudo;document.getElementById('oferta').hidden=tudo;
+ var tudo=n>=TOT;document.getElementById('fim').hidden=true;document.getElementById('oferta').hidden=false;/* 20/12 Karam: sempre preço cheio; desconto só no follow-up do dia seguinte */
  document.getElementById('meio').hidden=tudo||n<3;}
 function feita(n){if(S.feitas.indexOf(n)<0){S.feitas.push(n);salva();ev('terminou',String(n));if(S.feitas.length>=TOT)ev('viu_presente');}pinta();}
 var vel=1;try{vel=+localStorage.getItem('af_vel')||1;}catch(_){}
@@ -112,7 +111,6 @@ cards.forEach(function(c){
  vd.addEventListener('loadedmetadata',function(){vd.playbackRate=vel;var t=S.pos[n];if(t&&t<vd.duration-5)vd.currentTime=t;});
  vd.addEventListener('play',function(){vd.playbackRate=vel;if(!p){p=1;ev('play',String(n));}});
  var ult=0;vd.addEventListener('timeupdate',function(){if(!vd.duration)return;var a=Date.now();if(a-ult>5000){ult=a;S.pos[n]=Math.floor(vd.currentTime);salva();}
-  var q=Math.floor(vd.currentTime/vd.duration*4)*25;if(q>=25&&q<100&&!(c['q'+q])){c['q'+q]=1;ev('assistiu_'+q,String(n));}
   if(vd.currentTime/vd.duration>=0.9&&S.feitas.indexOf(n)<0){feita(n);if(n<TOT)prox.hidden=false;}});
  vd.addEventListener('ended',function(){feita(n);if(n<TOT){prox.hidden=false;}});
  prox.addEventListener('click',function(){abre(n+1,true);});
