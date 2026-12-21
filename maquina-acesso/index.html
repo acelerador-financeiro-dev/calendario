@@ -48,21 +48,23 @@ const ISCA={maquina:{titulo:'o guia completo da minha <span class="r">máquina d
  muse:{titulo:'os <span class="r">31 comandos do Muse</span>',itens:['31 comandos prontos','É só copiar, trocar o que está entre colchetes e colar','Do jeito que eu uso no meu perfil'],url:'https://acelerador-financeiro-dev.github.io/calendario/muse/',fim:'Os 31 comandos do Muse, prontos pra copiar.',bt:'Abrir os comandos',zap:'os 31 comandos do Muse'}};
 const QUENTE=['R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil'];
 const QS=new URLSearchParams(location.search),PAL=(QS.get('p')||'maquina').toLowerCase(),IS=ISCA[PAL]||ISCA.maquina;
+const APL=QS.get('o')==='pagina';
 const P=[
  {k:'intro'},
- {k:'dados',q:'Pra onde eu mando o seu acesso?',campos:[
-   {k:'nome',r:'Seu nome e sobrenome',t:'text',ph:'Ex.: Maria Silva',ac:'name',v:x=>/^[A-Za-zÀ-ÿ'.]+(\s+[A-Za-zÀ-ÿ'.]+)+$/.test(x.trim())||'Digite nome e sobrenome.'},
-   {k:'whatsapp',r:'Seu WhatsApp com DDD',t:'tel',ph:'(31) 99999-9999',ac:'tel',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'},
-   {k:'instagram',r:'@ do Instagram do seu negócio',t:'text',ph:'@seunegocio',ac:'off',v:x=>x.replace(/[@\s]/g,'').length>=2||'Digite o @ do Instagram (ou "não tenho").'}]},
  {k:'negocio',q:'O que você vende?',o:['Serviço (clínica, consultoria, escritório, agência)','Produto (loja física ou on-line)','Curso, mentoria ou infoproduto','Ainda não tenho negócio','Outro']},
  {k:'faturamento',q:'Quanto o seu negócio fatura por mês, em média?',o:['Ainda não faturo','Até R$ 10 mil','R$ 10 mil a R$ 30 mil','R$ 30 mil a R$ 100 mil','R$ 100 mil a R$ 300 mil','Acima de R$ 300 mil']},
  {k:'call',q:'Topa uma conversa pra ver a máquina rodando no seu negócio?',o:['Sim, quero hoje','Topo, mas não hoje','Agora não']},
+ {k:'dados',q:(APL?'Pra onde eu te chamo?':'Pra onde eu mando o seu acesso?'),campos:[
+   {k:'nome',r:'Seu nome',t:'text',ph:'Ex.: Maria',ac:'given-name',v:x=>x.trim().length>=2||'Digite o seu nome.'},
+   {k:'whatsapp',r:'Seu WhatsApp com DDD',t:'tel',ph:'(31) 99999-9999',ac:'tel',v:x=>x.replace(/\D/g,'').length>=10||'Digite o WhatsApp com DDD.'},
+   {k:'instagram',r:'@ do Instagram do seu negócio',t:'text',ph:'@seunegocio',ac:'off',v:x=>x.replace(/[@\s]/g,'').length>=2||'Digite o @ do Instagram (ou "não tenho").'}]},
 ];
 let i=0,R={},env=false;const app=document.getElementById('app'),prog=document.getElementById('prog'),pt=document.getElementById('pt');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function barra(){const n=i;prog.classList.toggle('on',n>0&&n<P.length);pt.textContent='Pergunta '+n+' de 4';document.querySelectorAll('.seg i').forEach((x,j)=>x.classList.toggle('on',j<n))}
 const voltar='<button class="ant" id="an">← Voltar</button>';
 function tela(){barra();const p=P[i];app.className='fade';void app.offsetWidth;
+ if(p.k==='intro'&&APL){app.innerHTML='<div class="hero"><h1>Aplicação: <span class="r">Máquina de Conteúdo</span></h1><div class="recebe"><p>Como funciona</p><ul><li>Você responde 4 perguntas sobre o seu negócio</li><li>Eu analiso cada aplicação pessoalmente</li><li>Se tiver o perfil, eu te chamo no WhatsApp</li></ul></div><div class="chips"><span>4 perguntas</span><span>menos de 1 minuto</span></div><button class="prox" id="nx">Começar a aplicação →</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
  if(p.k==='intro'){app.innerHTML='<div class="hero"><h1>Receba grátis '+IS.titulo+'</h1><div class="recebe"><p>O que você recebe</p><ul>'+IS.itens.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="chips"><span>4 perguntas</span><span>menos de 1 minuto</span><span>grátis</span></div><button class="prox" id="nx">Liberar meu acesso →</button></div>';document.getElementById('nx').onclick=()=>{i++;tela()};return}
  if(p.campos){app.innerHTML='<h1>'+p.q+'</h1>'+p.campos.map((c,n)=>'<label class="lab" for="c'+n+'">'+c.r+'</label><input id="c'+n+'" type="'+c.t+'" placeholder="'+c.ph+'" autocomplete="'+c.ac+'"'+(c.t==='tel'?' inputmode="tel"':'')+' value="'+esc(R[c.k]||'')+'">').join('')+'<div class="err" id="er"></div><div class="nav"><button class="prox" id="nx">Continuar →</button>'+voltar+'</div>';
   p.campos.forEach((c,n)=>{document.getElementById('c'+n).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ir()}}});
@@ -79,6 +81,6 @@ async function ir(){const p=P[i];
  try{const r=await fetch(URL_SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome:R.nome.trim(),whatsapp:R.whatsapp.trim(),email:'',instagram:R.instagram.trim(),negocio:R.negocio,faturamento:R.faturamento,call:R.call,origem:QS.get('o')||('manychat-'+PAL)})});
   if(!r.ok)throw 0}catch(e){env=false;app.querySelectorAll('.op').forEach(b=>b.disabled=false);return erro('Não consegui enviar. Confira a internet e toque de novo.')}
  i=P.length;barra();const nome=esc(R.nome.trim().split(/\s+/)[0]);app.className='fade';
- app.innerHTML='<div class="ok"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#28D4CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+' →</a>'+(QUENTE.includes(R.faturamento)?'<a class="zap" href="https://wa.me/553120940331?text='+encodeURIComponent('Oi! Acabei de pegar '+IS.zap+' e quero falar com um especialista.')+'">Falar com um especialista no WhatsApp</a>':'');}
+ app.innerHTML=APL?'<div class="ok"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#28D4CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Aplicação recebida, '+nome+'. <span class="r">Vou analisar pessoalmente.</span></h1><p class="s">Se o seu negócio tiver o perfil, eu te chamo no WhatsApp.</p>':'<div class="ok"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" fill="none" stroke="#28D4CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Pronto, '+nome+'! <span class="r">Seu acesso está liberado.</span></h1><p class="s">'+IS.fim+'</p><a class="btn" href="'+IS.url+'">'+IS.bt+' →</a>'+(QUENTE.includes(R.faturamento)?'<a class="zap" href="https://wa.me/553120940331?text='+encodeURIComponent('Oi! Acabei de pegar '+IS.zap+' e quero falar com um especialista.')+'">Falar com um especialista no WhatsApp</a>':'');}
 tela();
 </script></body></html>
