@@ -9,8 +9,6 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--g);font:17px/1.6 "Hanken Grotesk",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:76px}
 .w{max-width:1080px;margin:0 auto;padding:0 20px}
 a{color:inherit}
-.topo{display:none;background:var(--t);color:var(--g);text-align:center;font:400 17px/1 Anton;letter-spacing:1px;text-transform:uppercase;padding:12px 16px}
-.topo.on{display:block}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
 nav .lg b{display:block;font:400 19px/1 Anton;letter-spacing:.5px;text-transform:uppercase}
 nav .lg span{display:block;font-size:12px;color:var(--g2);font-weight:600;margin-top:3px}
@@ -131,7 +129,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--td);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(--g2);font-size:16px}
+details[open] summary::after{content:"−"}details p{margin-top:10px;color:var(--g2);font-size:16px}
 
 .fim{background:var(--g);color:#fff;border-radius:28px;padding:44px 22px;text-align:center;margin:0 0 30px}
 .fim p{color:#cfcccd;max-width:560px;margin:0 auto}
@@ -142,9 +140,45 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 .fixo{position:fixed;left:0;right:0;bottom:0;background:rgba(55,52,53,.96);backdrop-filter:blur(6px);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;transform:translateY(110%);transition:transform .3s}
 .fixo.on{transform:none}.fixo span{color:#fff;font-weight:700;font-size:14.5px;line-height:1.2}.fixo span b{color:var(--t);font:400 22px/1 Anton;margin-left:4px}
 .fixo a{background:var(--t);color:var(--g);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:99px;white-space:nowrap}
-</style></head><body>
 
-<div class="topo" id="topo">Comentou MÁQUINA? É aqui.</div>
+/* entregáveis do herói */
+.ent{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ent span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13.5px;font-weight:800;color:var(--g)}
+.ent span:before{content:"✓ ";color:var(--td)}
+/* números */
+.num{background:var(--g);color:#fff;border-radius:26px;padding:26px 20px;margin:0 0 8px}
+.num .eb{color:var(--t)}
+.num .gr{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:14px}
+@media(min-width:760px){.num .gr{grid-template-columns:repeat(4,1fr)}}
+.num b{display:block;font:400 clamp(36px,10vw,52px)/1 Anton;color:var(--t)}
+.num p{font-size:14px;line-height:1.4;color:rgba(255,255,255,.8);margin-top:6px}
+.num .ft{font-size:12.5px;color:rgba(255,255,255,.5);margin-top:16px}
+/* fontes de pauta */
+.fts{display:grid;gap:8px;margin-top:12px}
+.fts div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.8)}
+.fts b{color:var(--t);font:400 16px/1 Anton;margin-right:6px}
+.fts strong{color:#fff}
+/* vitrine */
+.vit{display:grid;gap:14px;margin-top:18px}@media(min-width:860px){.vit{grid-template-columns:1fr 1fr}}
+.vit .cx{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.vit h3{font:400 22px/1.1 Anton;text-transform:uppercase;margin-bottom:6px}
+.vit .cx>p{font-size:15px;color:var(--g2);margin-bottom:12px}
+.sl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.sl img,.sl .ph{flex:0 0 72%;max-width:260px;aspect-ratio:4/5;border-radius:14px;object-fit:cover;scroll-snap-align:start;border:1px solid var(--line)}
+.sl .ph.v{aspect-ratio:9/16;flex-basis:42%}
+.ph{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#EFEDE9,#EFEDE9 10px,#F7F6F3 10px,#F7F6F3 20px);color:var(--g2);font-size:13px;font-weight:800;padding:14px}
+.vit ul{list-style:none;display:grid;gap:6px;margin-top:12px;font-size:14.5px;font-weight:600}
+.vit li:before{content:"✓ ";color:var(--td);font-weight:900}
+/* ancoragem */
+.anc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:16px}
+.anc>div{display:flex;justify-content:space-between;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:center}
+.anc>div span{font-weight:700;font-size:15.5px;line-height:1.3}.anc>div span small{display:block;font-weight:500;font-size:13px;color:var(--g2)}
+.anc>div b{font:400 20px/1 Anton;color:var(--g2);white-space:nowrap}
+.anc .tt{background:#EFEDE9}.anc .tt span{font:400 18px/1 Anton;text-transform:uppercase}.anc .tt b{font-size:26px;color:var(--g);text-decoration:line-through;text-decoration-thickness:3px}
+.anc p{padding:12px 18px 16px;font-size:13px;color:var(--g2)}
+/* depoimentos: oculto até ter prints reais */
+.dep{display:none}
+</style></head><body>
 
 <div class="w">
 <nav><div class="lg"><b>Máquina de Conteúdo</b><span>um time completo de marketing com IA</span></div><a href="#checkout" data-checkout="kiwify">Quero · R$ 97</a></nav>
@@ -154,63 +188,86 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 <div>
 <span class="eb">Máquina de Conteúdo · um time completo de marketing com IA</span>
 <h1>Conteúdo que vira cliente, com <em>menos de 1 hora de gravação por semana</em></h1>
-<p class="lead">A Máquina aprende como você pensa e fala, estuda o que mais deu resultado no seu mercado, entrega as pautas da semana e escreve os roteiros na sua voz, revisados antes de chegar em você. <b>O perfil cresce, vira autoridade, e quem está pronto para comprar chega até você.</b> Menos custo para conseguir cliente e mais faturamento, sem agência.</p>
+<p class="lead">Um time de marketing com IA dentro do seu Claude. Ele traz as pautas, escreve o roteiro na sua voz, monta o carrossel e a capa e organiza a semana inteira. <b>Para você ficam dois toques: escolher e gravar.</b></p>
 </div>
 <div class="vidw">
 <!-- VÍDEO DA PÁGINA: trocar este bloco pelo <video> ou iframe (9:16, com legenda queimada) -->
 <div class="vid"><span class="tag">Vídeo</span><div class="pl"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i><b>Vídeo em produção</b><span>Em 80 segundos, como a Máquina trabalha para você.</span></div></div>
 </div>
 <div class="cta">
+<div class="ent"><span>Roteiro pronto na sua voz</span><span>Edição guiada passo a passo</span><span>Carrossel e capa roteirizados</span><span>Grade da semana</span><span>Agenda no Instagram e no YouTube</span></div>
 <a class="bt" href="#checkout" data-checkout="kiwify">Quero a minha Máquina por R$ 97</a>
 <p class="nota">Pagamento único · acesso no e-mail na hora · 7 dias de garantia</p>
 </div>
 </div>
+
+<!-- 2. NÚMEROS -->
+<div class="num">
+<span class="eb">Com a Máquina rodando nos meus perfis</span>
+<div class="gr">
+<div><b>3 mi</b><p>pessoas alcançadas em 30 dias</p></div>
+<div><b>12 mil</b><p>seguidores novos em 14 dias</p></div>
+<div><b>1,3 mi</b><p>views num Reels com roteiro feito só pela Máquina. Eu só gravei.</p></div>
+<div><b>27</b><p>integrantes do time, prontos para instalar no seu Claude</p></div>
+</div>
+</div>
 </div>
 
-<!-- 2. FAIXA -->
-<div class="mq" aria-hidden="true"><div><span>✦ Pautas prontas toda semana</span><span>✦ Roteiro na sua voz</span><span>✦ Revisado antes de gravar</span><span>✦ Estudo 20×20 do seu mercado</span><span>✦ Gravação em lote</span><span>✦ Edição, capa e carrossel no padrão do que viraliza</span><span>✦ Tudo dentro do seu Claude</span><span>✦ Pautas prontas toda semana</span><span>✦ Roteiro na sua voz</span><span>✦ Revisado antes de gravar</span><span>✦ Estudo 20×20 do seu mercado</span><span>✦ Gravação em lote</span><span>✦ Edição, capa e carrossel no padrão do que viraliza</span><span>✦ Tudo dentro do seu Claude</span></div></div>
+<!-- 3. FAIXA -->
+<div class="mq" aria-hidden="true"><div><span>✦ Sem agência</span><span>✦ Sem contratar editor de vídeo</span><span>✦ Sem página em branco</span><span>✦ Sem pagar social media</span><span>✦ Sem caçar pauta no feed</span><span>✦ Sem pular de aplicativo em aplicativo</span><span>✦ Tudo dentro do seu Claude</span><span>✦ Sem agência</span><span>✦ Sem contratar editor de vídeo</span><span>✦ Sem página em branco</span><span>✦ Sem pagar social media</span><span>✦ Sem caçar pauta no feed</span><span>✦ Sem pular de aplicativo em aplicativo</span><span>✦ Tudo dentro do seu Claude</span></div></div>
 
 <div class="w">
 
-<!-- 3. DOR -->
+<!-- 4. DOR -->
 <section>
 <span class="eb">Se você cuida do próprio conteúdo</span>
-<h2>Tem concorrente pior que você <em>vendendo mais só porque aparece</em></h2>
+<h2>Postar virou <em>um segundo emprego</em></h2>
 <div class="dor">
-<div>Você sabe mais do que ele, mas abre o celular e não sabe o que falar hoje.</div>
-<div>Escreve do zero toda semana, posta por uns dias e para na terceira.</div>
-<div>Quando posta, vem curtida de amigo e nenhum cliente no direct.</div>
+<div>Sábado à noite e você ainda não sabe o que vai gravar na segunda.</div>
+<div>Duas horas rolando o feed atrás de assunto, para sair um roteiro meia boca.</div>
+<div>Posta três dias seguidos, a semana aperta e o perfil é a primeira coisa que para.</div>
 <div>Pediu orçamento de agência e o valor não coube no caixa do mês.</div>
 </div>
-<p class="frase">O problema não é gravar. <em>É não ter um time por trás.</em></p>
+<p class="frase">O que cansa é recomeçar do zero <em>toda santa semana.</em></p>
+<div class="cta" style="margin-top:20px"><a class="bt esc" href="#como">Ver como a Máquina tira isso das suas costas</a></div>
 </section>
 
-<!-- 4. COMO A MÁQUINA TRABALHA -->
+<!-- 5. COMO A MÁQUINA TRABALHA -->
 <section style="padding-top:0" id="como">
 <span class="eb">Como a Máquina trabalha</span>
-<h2>Oito etapas. <em>Sempre na mesma ordem.</em></h2>
-<p class="lead">São 27 integrantes dentro do seu Claude, e cada um entra numa etapa. A sua parte é responder, escolher, gravar e aprovar.</p>
+<h2>Da entrevista <em>à semana no ar</em></h2>
+<p class="lead">São 27 integrantes dentro do seu Claude, e cada um cuida de uma parte. A sua é escolher, gravar e aprovar.</p>
 <div class="et">
-<div class="e"><div class="n">01</div><h3>Seu posicionamento e a sua voz</h3><p>Antes de qualquer roteiro, a Máquina entrevista você: o que você vende, para quem, do que você é contra e o que não pode ser dito na sua área. Depois monta o seu Documento de voz a partir de áudios seus. Por isso nada sai robótico.</p><div class="q"><span><b>Você recebe:</b> Mapa do negócio e Documento de voz</span><span><b>Seu tempo:</b> 1 a 2 horas, uma vez só</span></div></div>
-<div class="e dest"><div class="n">02</div><h3>Estudo 20×20 do seu mercado</h3><p>A Máquina conduz o estudo dos principais perfis do seu mercado e dos 20 vídeos de maior resultado de cada um. Cada vídeo vira roteiro seu, adaptado ao seu posicionamento, nunca copiado. Você parte do que já provou que funciona, por isso tende a dar muito mais resultado.</p><div class="q"><span><b>Você recebe:</b> sua base de referências e roteiros validados</span><span><b>Seu tempo:</b> aprovar as referências</span></div></div>
-<div class="e"><div class="n">03</div><h3>Pautas da semana</h3><p>Página em branco nunca mais: tendência do seu mercado conferida na fonte, react, reflexão e série, tudo numa grade fixa da semana.</p><div class="q"><span><b>Você recebe:</b> pautas com o gancho escrito e a grade da semana</span><span><b>Seu tempo:</b> escolher as pautas</span></div></div>
-<div class="e"><div class="n">04</div><h3>Roteiros na sua voz</h3><p>Cada pauta vira roteiro pronto para o teleprompter, com gancho forte e chamada no fim. Antes de chegar em você, ele é revisado item por item, e o que está raso volta e é reescrito.</p><div class="q"><span><b>Você recebe:</b> roteiros revisados, prontos para gravar</span><span><b>Seu tempo:</b> ler e ajustar</span></div></div>
-<div class="e"><div class="n">05</div><h3>Gravação em lote</h3><p>A semana inteira numa sessão só, com teleprompter, ordem de gravação e checklist de set.</p><div class="q"><span><b>Você recebe:</b> quadro de gravação e checklist de set</span><span><b>Seu tempo:</b> menos de 1 hora por semana</span></div></div>
-<div class="e"><div class="n">06</div><h3>Edição, capa e carrossel</h3><p>A Máquina escolhe o tipo de edição de cada vídeo e entrega legenda, mapa de cortes, capa e carrossel no padrão do que viraliza. Você edita no CapCut seguindo os guias, com tudo pronto na mão.</p><div class="q"><span><b>Você recebe:</b> mapa de cortes, legenda, capa, roteiro do carrossel e 4 guias de CapCut</span><span><b>Seu tempo:</b> editar com o mapa pronto</span></div></div>
-<div class="e"><div class="n">07</div><h3>Crescer e vender</h3><p>A maioria dos vídeos faz o perfil crescer: gente nova seguindo e compartilhando. Alguns levam a pessoa para o seu direct, com a conversa já escrita, e outros vão direto para a sua página de vendas.</p><div class="q"><span><b>Você recebe:</b> comentários estratégicos, mensagens do direct, fluxo do ManyChat e oferta em 9 elementos</span><span><b>Seu tempo:</b> responder quem chega</span></div></div>
-<div class="e"><div class="n">08</div><h3>Aprender e reciclar</h3><p>A Máquina lê o que performou e o que trouxe venda, recicla o que deu certo em roteiro novo e decide a semana seguinte com você.</p><div class="q"><span><b>Você recebe:</b> planilha de métricas e plano da próxima semana</span><span><b>Seu tempo:</b> 30 minutos por semana</span></div></div>
+<div class="e"><div class="n">01</div><h3>Entrevista você e monta o seu Mapa de Posicionamento</h3><p>Antes de qualquer roteiro, a Máquina pergunta o que você vende, para quem, do que você é contra e o que não pode ser dito na sua área. Com as suas palavras, monta o Mapa de Posicionamento. Depois, a partir de áudios seus, monta o Documento de voz. Por isso nada sai robótico.</p><div class="q"><span><b>Você recebe:</b> Mapa de Posicionamento e Documento de voz</span><span><b>Seu tempo:</b> 1 a 2 horas, uma vez só</span></div></div>
+<div class="e dest"><div class="n">02</div><h3>Pautas que chegam de 3 fontes</h3><p>Você nunca mais abre o celular sem saber o que gravar.</p>
+<div class="fts">
+<div><b>A</b><strong>Suas ideias.</strong> Pensou em algo no carro? Manda numa linha e vira pauta com gancho.</div>
+<div><b>B</b><strong>Tendências do dia.</strong> O radar acha o que está em alta no seu mercado, confere na fonte e traz pronto para virar vídeo.</div>
+<div><b>C</b><strong>Pesquisa profunda dos concorrentes.</strong> É o estudo 20×20: a Máquina escolhe os 20 principais perfis do seu mercado e separa os 20 vídeos com mais views de cada um. O que já provou que funciona vira pauta sua, adaptada ao seu posicionamento, nunca copiada.</div>
 </div>
-<p class="fecho">Você sabe o que fazer na segunda, na quarta e no domingo. E a cada semana a Máquina conhece melhor o seu cliente.</p>
+<div class="q"><span><b>Você recebe:</b> pautas com o gancho escrito e a grade da semana</span><span><b>Seu tempo:</b> escolher</span></div></div>
+<div class="e"><div class="n">03</div><h3>Roteiro na sua voz</h3><p>A pauta escolhida vira roteiro pronto para o teleprompter, com gancho forte e chamada no fim. Antes de chegar em você, passa por uma revisão item por item, e o que está raso volta e é reescrito.</p><div class="q"><span><b>Você recebe:</b> roteiros revisados, prontos para gravar</span><span><b>Seu tempo:</b> ler e aprovar</span></div></div>
+<div class="e"><div class="n">04</div><h3>Vira também carrossel e capa</h3><p>O mesmo assunto vira carrossel slide a slide, com o texto, o briefing de cada imagem e a legenda. O vídeo ganha 3 opções de texto de capa e, no YouTube, 3 títulos para testar.</p><div class="q"><span><b>Você recebe:</b> roteiro do carrossel, briefing da capa e legenda</span><span><b>Seu tempo:</b> montar as artes com o briefing</span></div></div>
+<div class="e"><div class="n">05</div><h3>Você grava em lote</h3><p>A semana inteira numa sessão só, com teleprompter, ordem de gravação e checklist de set.</p><div class="q"><span><b>Você recebe:</b> quadro de gravação e checklist de set</span><span><b>Seu tempo:</b> menos de 1 hora por semana</span></div></div>
+<div class="e"><div class="n">06</div><h3>Edição guiada, passo a passo</h3><p>A Máquina escolhe o tipo de edição de cada vídeo e entrega a legenda e o mapa de cortes. Você edita no CapCut seguindo o guia daquele tipo e agenda no Instagram e no YouTube com o guia de agendamento.</p><div class="q"><span><b>Você recebe:</b> mapa de cortes, legenda, 4 guias de CapCut e o guia de agendamento</span><span><b>Seu tempo:</b> editar com o mapa na mão</span></div></div>
+<div class="e"><div class="n">07</div><h3>Melhora toda semana</h3><p>A Máquina lê o que mais performou e o que trouxe venda, repete o formato que deu certo e recicla o vídeo vencedor em roteiro novo. Os vídeos que trazem gente para o direct já vêm com a conversa escrita.</p><div class="q"><span><b>Você recebe:</b> planilha de métricas, roteiros reciclados e plano da próxima semana</span><span><b>Seu tempo:</b> 30 minutos por semana</span></div></div>
+</div>
+<p class="fecho">Você sabe o que gravar na segunda, na quarta e no domingo. E a cada semana a Máquina conhece melhor o seu cliente.</p>
+<div class="cta" style="margin-top:22px"><a class="bt" href="#checkout" data-checkout="kiwify">Quero a minha Máquina por R$ 97</a><p class="nota">Pagamento único · acesso no e-mail na hora · 7 dias de garantia</p></div>
 </section>
 
-<!-- 5. POR DENTRO -->
+<!-- 6. FEITO PELA MÁQUINA -->
 <section style="padding-top:0">
-<span class="eb">Veja por dentro</span>
-<h2>A Máquina trabalhando, <em>na tela, sem corte</em></h2>
-<p class="lead">Um dono de negócio responde a entrevista. Em seguida a Máquina entrega o Mapa do negócio, as pautas da semana e um roteiro que volta com o motivo marcado na linha, e depois o mesmo roteiro aprovado.</p>
-<div style="margin-top:18px;display:flex;justify-content:center">
-<!-- VÍDEO DE TELA: trocar este bloco pelo <video> ou iframe (16:9, 60 a 90 s, Claude real) -->
-<div class="vid hz"><span class="tag">Vídeo de tela</span><div class="pl"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i><b>Vídeo em produção</b><span>A Máquina rodando no Claude, do começo ao fim.</span></div></div>
+<span class="eb">Feito pela Máquina, publicado no ar</span>
+<h2>O que sai <em>do outro lado</em></h2>
+<div class="vit">
+<div class="cx"><h3>Carrossel</h3><p>Carrossel do meu perfil, com o roteiro slide a slide feito pela Máquina. Arraste para o lado.</p>
+<div class="sl"><img src="carrossel-1.jpg" alt="Capa de carrossel publicado no perfil do Karam" loading="lazy" width="540" height="675"><img src="carrossel-3.jpg" alt="Slide 3 do carrossel" loading="lazy" width="540" height="675"><img src="carrossel-4.jpg" alt="Slide 4 do carrossel" loading="lazy" width="540" height="675"></div>
+<ul><li>Texto slide a slide na sua voz</li><li>Briefing de cada imagem</li><li>Legenda com uma chamada só</li></ul></div>
+<div class="cx"><h3>Edição</h3><p>Gravado no celular, editado no CapCut com o mapa de cortes e o guia.</p>
+<!-- PRINTS DE EDIÇÃO: trocar os 3 .ph por frames de Reels do @karam.cesar editados pelo guia (sem marca do Acelerador), 9:16 -->
+<div class="sl"><div class="ph v">Print de edição 1<br>(em breve)</div><div class="ph v">Print de edição 2<br>(em breve)</div><div class="ph v">Print de edição 3<br>(em breve)</div></div>
+<ul><li>Tipo de edição escolhido pela Máquina</li><li>Mapa de cortes e legenda prontos</li><li>Formato vertical para Reels e Shorts</li></ul></div>
 </div>
 <div class="trc">
 <div class="doc"><div class="hd"><i></i>Trecho real · revisão de roteiro</div>
@@ -218,50 +275,61 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 <li>A 1ª frase para o dedo de um desconhecido que não sabe nada do assunto?</li>
 <li>Tem algo concreto (número, objeto, nome, situação) e opinião em até 3 segundos?</li>
 <li>Uma linha de raciocínio só, do gancho ao fim? Se precisar de 2 frases para dizer a tese, reprova.</li>
-<li>Tem o mecanismo, não só a opinião? Quem assiste aprende algo que não sabia?</li>
+<li>Quem assiste aprende algo que não sabia?</li>
 <li>Lido em voz alta, soa como você num café?</li>
 </ol>
 <p class="ft">5 dos 34 itens que todo roteiro passa antes de chegar em você.</p></div>
 <div class="doc"><div class="hd"><i></i>Trecho real · estudo 20×20</div>
 <ul>
-<li>Ordem obrigatória: posicionamento, descoberta, medição, seleção, coleta, roteiros, fatos. Nada de roteiro antes de escolher as referências.</li>
+<li>Primeiro o posicionamento, depois as referências, só então os roteiros.</li>
 <li>Mediana, não média: um viral distorce a média.</li>
 <li>Vídeo com 3 vezes a mediana do perfil vale olhar; com 5 vezes, vale estudar.</li>
-<li>Mesma sequência e função de cada bloco, frases 100% suas. Nenhuma sequência de 6 palavras igual à referência.</li>
+<li>Mesma estrutura, frases 100% suas. Nenhuma sequência de 6 palavras igual à referência.</li>
 </ul>
 <p class="ft">Os perfis estudados ficam só no seu arquivo de trabalho, nunca no seu vídeo.</p></div>
 </div>
-<div class="cta" style="margin-top:22px"><a class="bt" href="#checkout" data-checkout="kiwify">Quero a minha Máquina por R$ 97</a><p class="nota">Pagamento único · acesso no e-mail na hora · 7 dias de garantia</p></div>
 </section>
 
-<!-- 6. O QUE VOCÊ RECEBE -->
+<!-- 7. O QUE DIZEM: oculto até ter prints reais -->
+<section style="padding-top:0" class="dep" id="dizem">
+<span class="eb">O que dizem</span>
+<h2>Quem já colocou <em>a Máquina para rodar</em></h2>
+<!-- DEPOIMENTOS REAIS: entram os prints dos primeiros compradores -->
+</section>
+
+<!-- 8. O QUE VOCÊ RECEBE -->
 <section style="padding-top:0" id="oferta">
 <span class="eb">Tudo o que você recebe hoje</span>
 <h2>Um time inteiro, <em>com o manual de cada função</em></h2>
 <div class="stack">
-<div><i>27</i><div><h3>A Máquina de Conteúdo: 27 integrantes nas 8 etapas</h3><p>Posicionamento, voz, pesquisa de público, pautas de Reels e de YouTube, radar de tendências, roteiros (viral, tendência, react, reciclado, isca, YouTube longo), revisão, gravação em lote, edição, legenda, capa, carrossel, grade da semana, comentários, direct, análise de vendas, oferta, página de vendas e isca digital.</p></div></div>
+<div><i>27</i><div><h3>A Máquina de Conteúdo: 27 integrantes</h3><p>Posicionamento, voz, pesquisa de público, pautas de Reels e de YouTube, radar de tendências, roteiros (viral, tendência, react, reciclado, isca, YouTube longo), revisão, gravação em lote, edição, legenda, capa, carrossel, grade da semana, comentários, direct, análise de vendas, oferta, página de vendas e isca digital.</p></div></div>
 <div><i>1</i><div><h3>Instalação passo a passo, Mac e Windows</h3><p>Os 27 arquivos já vêm prontos para enviar ao Claude. Uns 15 minutos, uma vez só.</p></div></div>
 <div><i>7</i><div><h3>Plano da primeira semana, dia a dia</h3><p>Do dia 1 (entrevista) ao dia 7 (análise), dizendo qual integrante usar e quanto tempo leva.</p></div></div>
 <div><i>40</i><div><h3>Biblioteca de 40 padrões de gancho</h3><p>Cada padrão com molde, exemplo de negócio e a armadilha que derruba o vídeo.</p></div></div>
-<div><i>11</i><div><h3>11 modelos prontos para preencher</h3><p>Mapa do negócio, Documento de voz, Plano 20×20, quadro de gravação, checklist de set, briefing de capa, roteiro de carrossel, fluxo do ManyChat, formulário de qualificação, áudio de abordagem e planilha de métricas.</p></div></div>
+<div><i>11</i><div><h3>11 modelos prontos para preencher</h3><p>Mapa de Posicionamento, Documento de voz, Plano 20×20, quadro de gravação, checklist de set, briefing de capa, roteiro de carrossel, fluxo do ManyChat, formulário de qualificação, áudio de abordagem e planilha de métricas.</p></div></div>
 <div><i>6</i><div><h3>6 guias de produção</h3><p>4 guias de edição no CapCut (números na tela, imagens, minimalista e react), áudio limpo e agendamento no Instagram e no YouTube.</p></div></div>
 <div><i>✓</i><div><h3>Suporte no WhatsApp, atendido por IA</h3><p>Travou na instalação ou numa etapa? Pergunta e recebe a resposta na hora.</p></div></div>
-<div><i>+</i><div><h3>Atualizações sem custo a mais</h3><p>Integrante novo que entrar na Máquina chega no seu e-mail. Aulas curtas em vídeo entram aos poucos, também sem custo a mais.</p></div></div>
+<div><i>+</i><div><h3>Atualizações sem custo a mais</h3><p>Integrante novo que entrar na Máquina chega no seu e-mail, sem custo a mais.</p></div></div>
 </div>
+<div class="cta" style="margin-top:22px"><a class="bt" href="#checkout" data-checkout="kiwify">Quero a minha Máquina por R$ 97</a><p class="nota">Pagamento único · acesso no e-mail na hora · 7 dias de garantia</p></div>
 </section>
 
-<!-- 7. INVESTIMENTO -->
+<!-- 9. INVESTIMENTO -->
 <section style="padding-top:0" id="investimento">
 <span class="eb">Investimento</span>
 <h2>Um time desses custaria <em>mais de R$ 20 mil por mês</em></h2>
-<div class="cmp">
-<p style="font-weight:700">Para fazer o que a Máquina faz, você contrataria:</p>
-<ul><li>Estrategista</li><li>Roteirista</li><li>Editor</li><li>Designer</li><li>Social media</li></ul>
-<p class="v">R$ 20 mil<small>por mês, ou mais</small></p>
+<div class="anc">
+<div><span>Estrategista de conteúdo<small>posicionamento, pautas e grade da semana</small></span><b>R$ 6 mil</b></div>
+<div><span>Roteirista<small>roteiros na sua voz, revisados</small></span><b>R$ 4 mil</b></div>
+<div><span>Editor de vídeo<small>tipo de edição, cortes e legenda</small></span><b>R$ 4 mil</b></div>
+<div><span>Designer<small>carrossel e capa</small></span><b>R$ 3 mil</b></div>
+<div><span>Social media<small>agenda, comentários, direct e métricas</small></span><b>R$ 3,5 mil</b></div>
+<div class="tt"><span>Por mês</span><b>R$ 20,5 mil</b></div>
+<p>São estimativas de mercado, por isso os números são redondos.</p>
 </div>
 <div class="oferta">
 <span class="eb" style="color:var(--t)">Pagamento único · sem mensalidade</span>
-<p class="ln" style="margin-top:12px">Aqui você mesmo roda o time inteiro por</p>
+<p class="ln" style="margin-top:12px">Você paga uma vez e roda o time inteiro por</p>
 <div class="pr"><small>R$</small>97</div>
 <p class="un">uma vez só</p>
 <p class="sb">no Pix ou no cartão · acesso no e-mail na hora</p>
@@ -269,10 +337,10 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 <p class="nota">Pagamento único · acesso no e-mail na hora · 7 dias de garantia</p>
 <p class="cl">Funciona no Claude, com plano a partir de US$ 20 por mês, que já faz praticamente tudo. A assinatura é direto com eles.</p>
 </div>
-<div class="gar"><i>7</i><div><h3>Garantia de 7 dias</h3><p>Siga o plano da primeira semana. Em 7 dias você tem o Mapa do negócio, o Documento de voz e os roteiros da semana prontos para gravar. Se não tiver, ou se simplesmente não gostar, pede o reembolso pela própria plataforma e recebe os R$ 97 de volta. Sem pergunta.</p></div></div>
+<div class="gar"><i>7</i><div><h3>Garantia de 7 dias</h3><p>Siga o plano da primeira semana. Em 7 dias você tem o Mapa de Posicionamento, o Documento de voz e os roteiros da semana prontos para gravar. Se não tiver, ou se simplesmente não gostar, pede o reembolso pela própria plataforma e recebe os R$ 97 de volta. Sem pergunta.</p></div></div>
 </section>
 
-<!-- 8. SENDO DIRETO -->
+<!-- 10. SENDO DIRETO -->
 <section style="padding-top:0">
 <div class="dir"><h3>Sendo direto com você</h3><ul>
 <li>Você precisa do Claude pago, a partir de US$ 20 por mês. Os R$ 97 são pela Máquina, não pela assinatura.</li>
@@ -287,7 +355,7 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 </div>
 </section>
 
-<!-- 9. PRA QUEM -->
+<!-- 11. PRA QUEM -->
 <section style="padding-top:0">
 <div class="pq">
 <div class="sim"><h3>É pra você se</h3><ul>
@@ -302,7 +370,7 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 </div>
 </section>
 
-<!-- 10. QUEM ESTÁ POR TRÁS -->
+<!-- 12. QUEM ESTÁ POR TRÁS -->
 <section style="padding-top:0">
 <div class="quem"><img src="karam2.jpg" alt="Karam" loading="lazy"><div>
 <span class="eb">Quem está por trás</span>
@@ -313,23 +381,27 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 </div></div>
 </section>
 
-<!-- 11. PERGUNTAS -->
+
+<!-- 13. PERGUNTAS -->
 <section style="padding-top:0">
 <span class="eb">Perguntas</span>
 <h2>Antes de comprar</h2>
-<details><summary>Sou leigo em IA. Consigo?</summary><p>Consegue. A instalação leva uns 15 minutos com o passo a passo, e depois é conversa em português. A Máquina faz as perguntas e você responde.</p></details>
-<details><summary>Quanto vou gastar no total?</summary><p>R$ 97 uma vez, mais a assinatura paga do Claude, a partir de US$ 20 por mês, direto com eles. CapCut e ManyChat têm versão grátis que serve para começar.</p></details>
-<details><summary>Quanto tempo por semana isso toma?</summary><p>Na frente da câmera, menos de 1 hora por semana, gravando tudo numa sessão. Mais uns 30 minutos para escolher pautas e aprovar roteiros e 30 minutos para a análise da semana. A edição depende do volume, e o mapa de cortes vem pronto. Na primeira semana, a entrevista inicial leva de 1 a 2 horas, uma vez só.</p></details>
-<details><summary>Vai sair com cara de robô?</summary><p>A primeira etapa existe para isso: a Máquina monta o seu Documento de voz a partir de áudios seus, e todo roteiro é escrito e revisado por ele. Roteiro que não soa como você volta e é reescrito antes de chegar em você.</p></details>
+<details><summary>Não entendo nada de tecnologia. Consigo?</summary><p>Consegue. A instalação leva uns 15 minutos com o passo a passo, e depois é conversa em português. A Máquina faz as perguntas e você responde.</p></details>
+<details><summary>Vou pagar mais alguma coisa além dos R$ 97?</summary><p>Só a assinatura paga do Claude, a partir de US$ 20 por mês, direto com eles. CapCut e ManyChat têm versão grátis que serve para começar.</p></details>
+<details><summary>Como eu recebo? Quando começo?</summary><p>Comprou, o acesso chega no seu e-mail na hora. O guia "Comece aqui" diz o que fazer no primeiro dia.</p></details>
 <details><summary>Funciona no meu nicho? Minha área tem regra.</summary><p>Funciona em qualquer nicho, inclusive advocacia, saúde e contabilidade. Na entrevista, a Máquina pergunta o que não pode ser dito na sua área e respeita isso em todo roteiro.</p></details>
-<details><summary>Ela edita e posta os vídeos por mim?</summary><p>Ela escolhe o tipo de edição e entrega legenda, mapa de cortes, capa e carrossel. Você edita no CapCut seguindo o guia e agenda a semana.</p></details>
+<details><summary>Quanto tempo vou gastar depois de instalar?</summary><p>Na frente da câmera, menos de 1 hora por semana, gravando tudo numa sessão. Mais uns 30 minutos para escolher pautas e aprovar roteiros e 30 minutos para a análise da semana. A edição depende do volume, e o mapa de cortes vem pronto. Na primeira semana, a entrevista inicial leva de 1 a 2 horas, uma vez só.</p></details>
+<details><summary>Não gosto de aparecer. Serve para mim?</summary><p>O centro da Máquina é vídeo com você falando, porque é o que mais gera confiança. O carrossel não precisa de gravação e dá para começar por ele. Se você não quer gravar de jeito nenhum, vai aproveitar só uma parte.</p></details>
+<details><summary>Preciso saber editar vídeo?</summary><p>Não precisa saber antes. A Máquina escolhe o tipo de edição e entrega a legenda e o mapa de cortes, e os 4 guias de CapCut levam você clique a clique.</p></details>
+<details><summary>Ela edita e posta os vídeos sozinha?</summary><p>Não. Ela escolhe o tipo de edição e entrega legenda, mapa de cortes, capa e carrossel. Você edita no CapCut seguindo o guia e agenda a semana com o guia de agendamento.</p></details>
+<details><summary>Vai sair com cara de robô?</summary><p>A primeira etapa existe para isso: a Máquina monta o seu Documento de voz a partir de áudios seus, e todo roteiro é escrito com ele. Roteiro que não soa como você volta e é reescrito antes de chegar em você.</p></details>
 <details><summary>Já uso ChatGPT ou tenho prompts salvos. Qual a diferença?</summary><p>Prompt solto responde uma pergunta. A Máquina trabalha em ordem: sabe quem você é, estuda o que deu resultado no seu mercado, decide a pauta, escreve, revisa, organiza a gravação, a edição, o direct e aprende com o que performou.</p></details>
-<details><summary>Preciso de computador?</summary><p>Para instalar, sim, uma vez. Depois dá para usar no celular.</p></details>
-<details><summary>E se eu travar?</summary><p>O suporte é no WhatsApp, atendido por IA, que conhece a Máquina inteira e responde na hora. O número chega junto com o seu acesso.</p></details>
+<details><summary>Dá para usar só no celular?</summary><p>Para instalar, precisa de um computador, uma vez. Depois dá para usar no celular.</p></details>
+<details><summary>E se eu travar no meio?</summary><p>O suporte é no WhatsApp, atendido por IA, que conhece a Máquina inteira e responde na hora. O número chega junto com o seu acesso.</p></details>
 <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o reembolso pela própria plataforma de pagamento, sem pergunta.</p></details>
 </section>
 
-<!-- 12. FECHAMENTO -->
+<!-- 14. FECHAMENTO -->
 <div class="fim">
 <span class="eb" style="color:var(--t)">Acesso no e-mail na hora</span>
 <h2>Coloque o seu time para trabalhar hoje</h2>
@@ -345,7 +417,6 @@ details[open] summary::after{content:"–"}details p{margin-top:10px;color:var(-
 <script>
 (function(){
   var q=new URLSearchParams(location.search);
-  if(q.get('de')==='maquina'){document.getElementById('topo').classList.add('on')}
   // repassa UTMs da URL para o checkout quando o link da Kiwify estiver no lugar de #checkout
   var utm=[];q.forEach(function(v,k){if(k.indexOf('utm_')===0)utm.push(k+'='+encodeURIComponent(v))});
   document.querySelectorAll('a[data-checkout]').forEach(function(a){
