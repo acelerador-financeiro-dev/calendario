@@ -66,7 +66,7 @@ nav a{background:var(--t);color:var(--g);text-decoration:none;font-weight:800;fo
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
 .strip::-webkit-scrollbar{display:none}
 .reel{flex:0 0 140px;position:relative;border-radius:14px;overflow:hidden;scroll-snap-align:start}
-.reel img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.reel img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block}
 .reel span{position:absolute;left:8px;bottom:8px;background:rgba(55,52,53,.85);color:#fff;font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:99px}
 
 /* números */
@@ -122,13 +122,14 @@ nav a{background:var(--t);color:var(--g);text-decoration:none;font-weight:800;fo
 .sl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .sl img{flex:0 0 72%;max-width:260px;aspect-ratio:4/5;border-radius:14px;object-fit:cover;scroll-snap-align:start;border:1px solid var(--line);height:auto}
 .vit ul{list-style:none;display:grid;gap:6px;margin-top:12px;font-size:14.5px;font-weight:600}
-.vit li:before{content:"✓ ";color:var(--g);font-weight:900}
+.vit .cx>ul li:before{content:"✓ ";color:var(--g);font-weight:900}
 .trc{display:grid;gap:14px}
 .doc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .doc .hd{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:800;color:var(--g2)}
 .doc .hd i{width:10px;height:10px;border-radius:50%;background:#D6D2CB}
 .doc ol,.doc ul{padding:14px 18px 16px 38px;display:grid;gap:8px;font-size:15px}
 .doc li::marker{color:var(--g2);font-weight:800}
+.vit .doc ul{list-style:disc}
 .doc .ft{padding:0 18px 16px;font-size:13px;color:var(--g2)}
 
 /* depoimentos */
@@ -318,16 +319,16 @@ details[open] summary::after{content:"−"}details p{margin-top:10px;color:var(-
 <div class="w">
 <span class="eb">Prints reais do meu sistema</span>
 <h2>A Máquina <em>trabalhando de verdade</em></h2>
-<p class="lead">Nada aqui foi desenhado para a página. São prints do meu próprio sistema, do jeito que estão rodando hoje nos meus perfis.</p>
+<p class="lead">Nada aqui foi desenhado para a página. São prints do meu próprio sistema, do jeito que estão rodando hoje nos meus perfis. Toque no print para ver em tamanho cheio.</p>
 <div class="tl">
 <div><h3>O roteiro</h3><p class="ds">Roteiro aprovado, que eu gravei e postei no mesmo dia.</p>
-<figure class="print"><img src="print-roteiro.jpg" alt="Print do roteiro real K041, aprovado e gravado" loading="lazy" width="1120" height="1130"><figcaption>Print real: roteiro K041, aprovado e gravado em 25/12</figcaption></figure></div>
+<figure class="print"><a href="print-roteiro.jpg" target="_blank" rel="noopener"><img src="print-roteiro.jpg" alt="Print do roteiro real K041, aprovado e gravado" loading="lazy" width="720" height="1200"></a><figcaption>Print real: roteiro K041, aprovado e gravado em 25/12</figcaption></figure></div>
 <div><h3>A produção</h3><p class="ds">O que foi gravado, editado e postado, dia a dia.</p>
-<figure class="print"><img src="print-producao.jpg" alt="Print real da página de produção: gravado, editado e postado" loading="lazy" width="1240" height="1429"><figcaption>Print real: minha página de produção da semana</figcaption></figure></div>
+<figure class="print"><a href="print-producao.jpg" target="_blank" rel="noopener"><img src="print-producao.jpg" alt="Print real da página de produção: gravado, editado e postado" loading="lazy" width="800" height="1537"></a><figcaption>Print real: minha página de produção da semana</figcaption></figure></div>
 <div><h3>O painel ao vivo</h3><p class="ds">Pautas, roteiros, edição e postagem rodando ao mesmo tempo.</p>
-<figure class="print"><img src="print-painel.jpg" alt="Print real do painel ao vivo da Máquina" loading="lazy" width="1400" height="904"><figcaption>Print real: painel ao vivo, com o registro do que foi postado</figcaption></figure></div>
+<figure class="print"><a href="print-painel.jpg" target="_blank" rel="noopener"><img src="print-painel.jpg" alt="Print real do painel ao vivo da Máquina" loading="lazy" width="1400" height="904"></a><figcaption>Print real: painel ao vivo, com o registro do que foi postado</figcaption></figure></div>
 <div><h3>A análise da semana</h3><p class="ds">O que funcionou de verdade, com views, retenção, envios e salvos.</p>
-<figure class="print"><img src="print-analise.jpg" alt="Print real do relatório do que funcionou" loading="lazy" width="1100" height="641"><figcaption>Print real: relatório do que funcionou no Instagram</figcaption></figure></div>
+<figure class="print"><a href="print-analise.jpg" target="_blank" rel="noopener"><img src="print-analise.jpg" alt="Print real do relatório do que funcionou" loading="lazy" width="1100" height="641"></a><figcaption>Print real: relatório do que funcionou no Instagram</figcaption></figure></div>
 </div>
 <p class="arr">Arraste para o lado</p>
 <div class="cta" style="margin-top:24px"><a class="bt" href="#checkout" data-checkout="kiwify">Quero a minha Máquina por R$ 97</a><p class="nota">Pagamento único · Pix ou cartão · acesso na hora · 7 dias de garantia</p></div>
