@@ -41,7 +41,7 @@ nav a{background:var(--t);color:var(--g);text-decoration:none;font-weight:800;fo
 /* herói */
 .hero{display:grid;gap:26px;padding:14px 0 40px}
 @media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;align-items:center}.hero .vis{grid-row:1 / span 2;grid-column:2}}
-.vis{position:relative;display:flex;justify-content:center;padding:0 0 70px}
+.vis{position:relative;display:flex;justify-content:flex-end;padding:16px 6px 64px 0;max-width:360px;margin:0 auto;width:100%}
 .phone{position:relative;width:240px;border-radius:38px;background:#141313;padding:9px;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
 .scr{border-radius:30px;overflow:hidden;background:#fff;color:#111}
 .ig-hd{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;font-size:12px;font-weight:700}
@@ -55,9 +55,8 @@ nav a{background:var(--t);color:var(--g);text-decoration:none;font-weight:800;fo
 .ig-ac{display:flex;gap:12px;padding:9px 12px 4px;font-size:16px}
 .ig-tx{padding:0 12px 14px;font-size:11px;line-height:1.4;color:#333}.ig-tx b{font-weight:700}
 .ig-tx span{display:block;height:6px;border-radius:3px;background:#eee;margin-top:6px;width:80%}
-.flt{position:absolute;left:50%;bottom:0;transform:translateX(-78%);width:250px;z-index:2}
-@media(min-width:860px){.flt{transform:translateX(-95%)}}
-.live{position:absolute;right:calc(50% - 150px);top:18px;z-index:2;background:#fff;color:var(--g);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:99px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.flt{position:absolute;left:0;bottom:0;width:232px;z-index:2}
+.live{position:absolute;right:0;top:0;z-index:2;background:#fff;color:var(--g);font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:99px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t)}
 @media(prefers-reduced-motion:reduce){.car div{animation:none}}
 
@@ -171,7 +170,7 @@ nav a{background:var(--t);color:var(--g);text-decoration:none;font-weight:800;fo
 .cards{display:grid;gap:12px;margin-top:18px}@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
 .cd{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center}
 .cd h3{font-size:16.5px;line-height:1.3}.cd p{font-size:14px;color:var(--g2);line-height:1.45;margin-top:4px}
-.mn{height:118px;border-radius:14px;background:var(--g);padding:10px;display:grid;align-content:start;gap:6px;overflow:hidden;font-size:9.5px;line-height:1.25;color:rgba(255,255,255,.75)}
+.mn{min-height:118px;border-radius:14px;background:var(--g);padding:10px;display:grid;align-content:start;gap:6px;overflow:hidden;font-size:9.5px;line-height:1.25;color:rgba(255,255,255,.75)}
 .mn b{color:var(--t);font-weight:800;font-size:9px;letter-spacing:.6px;text-transform:uppercase}
 .mn .ln{height:5px;border-radius:3px;background:rgba(255,255,255,.18)}
 .mn .ch{background:rgba(255,255,255,.1);border-radius:6px;padding:3px 6px}
@@ -179,7 +178,7 @@ nav a{background:var(--t);color:var(--g);text-decoration:none;font-weight:800;fo
 .mn .tr{display:flex;gap:3px;height:12px}.mn .tr i{border-radius:3px;background:rgba(255,255,255,.2)}
 .mn .tr.v i{background:rgba(40,212,206,.55)}.mn .tr.t i{background:#fff;opacity:.75}
 .mn .wv{height:16px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 5px);border-radius:3px;mask:linear-gradient(0deg,#000 30%,transparent 30%,transparent 70%,#000 70%)}
-.mn .dd{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.mn .dd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .mn .dd span{background:rgba(255,255,255,.1);border-radius:5px;padding:4px 2px;text-align:center;font-weight:800;color:#fff;font-size:9px}
 .mn .dd span small{display:block;font-weight:500;font-size:7.5px;color:rgba(255,255,255,.6)}
 .mn .dd span.on{background:var(--t);color:var(--g)}.mn .dd span.on small{color:var(--g)}
@@ -269,7 +268,7 @@ details[open] summary::after{content:"−"}details p{margin-top:10px;color:var(-
 <!-- VÍDEO DO TOPO (v2): quando o Karam gravar, trocar este bloco .vis pelo <video> 9:16 com legenda queimada (poster = carrossel-1.jpg). Até lá fica o celular com o carrossel real + a janela do Claude. -->
 <span class="live">Máquina rodando</span>
 <div class="phone"><div class="scr">
-<div class="ig-hd"><i></i><span>karam.cesar<small>Carrossel · roteiro feito pela Máquina</small></span></div>
+<div class="ig-hd"><i></i><span>karam.cesar<small>roteiro feito pela Máquina</small></span></div>
 <div class="car"><div><img src="carrossel-1.jpg" alt="Capa de carrossel publicado no perfil do Karam" width="540" height="675"><img src="carrossel-3.jpg" alt="Slide 3 do carrossel" width="540" height="675"><img src="carrossel-4.jpg" alt="Slide 4 do carrossel" width="540" height="675"></div></div>
 <div class="ig-ac">♡ ◯ ➤</div>
 <div class="ig-tx"><b>karam.cesar</b> texto slide a slide, briefing de cada imagem e legenda saíram da Máquina.<span></span></div>
@@ -458,7 +457,7 @@ v.addEventListener('touchstart',function(){clearInterval(t)},{passive:true});v.a
 <div><h3>Biblioteca de 40 padrões de gancho</h3><p>Cada padrão com molde, exemplo de negócio e a armadilha que derruba o vídeo.</p></div></div>
 <div class="cd"><div class="mn" aria-hidden="true"><b>Guia CapCut · passo 4</b><div class="tr t"><i style="width:22%"></i><i style="width:30%"></i><i style="width:18%"></i></div><div class="tr v"><i style="width:34%"></i><i style="width:26%"></i><i style="width:36%"></i></div><div class="wv"></div><span>Cortes e legenda prontos</span></div>
 <div><h3>Guias de edição no CapCut</h3><p>4 guias (números na tela, imagens, minimalista e react), mais áudio limpo e agendamento no Instagram e no YouTube.</p></div></div>
-<div class="cd"><div class="mn" aria-hidden="true"><b>Primeira semana</b><div class="dd"><span class="on">1<small>entrevista</small></span><span>2<small>pautas</small></span><span>3<small>gravar</small></span><span>4<small>editar</small></span><span>5<small>agendar</small></span><span>6<small>direct</small></span><span>7<small>análise</small></span></div></div>
+<div class="cd"><div class="mn" aria-hidden="true"><b>Primeira semana</b><div class="dd"><span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><span>Dia 1: entrevista</span><span>Dia 3: gravar</span><span>Dia 7: análise</span></div></div>
 <div><h3>Plano de 7 dias, dia a dia</h3><p>Do dia 1 (entrevista) ao dia 7 (análise), dizendo qual integrante usar e quanto tempo leva.</p></div></div>
 </div>
 <details class="tudo"><summary>Ver tudo o que vem na Máquina</summary>
@@ -572,7 +571,7 @@ v.addEventListener('touchstart',function(){clearInterval(t)},{passive:true});v.a
 <div class="fim">
 <span class="eb">Acesso no e-mail na hora</span>
 <h2>Coloque o seu time <em>para trabalhar hoje</em></h2>
-<p>A semana inteira de conteúdo pronta para gravar, em menos de 1 hora de câmera. R$ 97, uma vez só.</p>
+<p>A semana inteira de conteúdo pronta para gravar, em menos de 1 hora de câmera. R$&nbsp;97, uma vez só.</p>
 <a class="bt" href="#checkout" data-checkout="kiwify">Quero a minha Máquina por R$ 97</a>
 <p class="nota">Pagamento único · Pix ou cartão · acesso na hora · 7 dias de garantia</p>
 </div>
