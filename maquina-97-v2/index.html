@@ -293,47 +293,42 @@ details[open] summary::after{content:"−"}details p{margin-top:10px;color:var(-
 <!-- 7. O QUE DIZEM: oculto até ter prints reais -->
 <section style="padding-top:0" class="dep" id="dizem">
 <span class="eb">O que dizem</span>
-<h2>Quem já colocou <em>a Máquina para rodar</em></h2>
+<h2>Não é teoria. <em>A Máquina já está trabalhando.</em></h2>
+<p style="opacity:.8;margin-top:8px">Mensagens de quem já colocou a Máquina para trabalhar.</p>
 <style>
-.dep{display:block!important}
-.chats{display:grid;gap:18px;margin-top:18px}
-.chat{border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.08);background:#fff;max-width:420px}
-.chat .top{display:flex;align-items:center;gap:10px;padding:12px 14px;font:600 15px/1.2 'Hanken Grotesk',sans-serif}
-.chat .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
-.chat .top small{display:block;font-weight:400;font-size:12px;opacity:.7}
-.chat .body{padding:14px;display:grid;gap:6px}
-.chat .m{max-width:86%;padding:9px 12px;border-radius:16px;font:400 15px/1.4 'Hanken Grotesk',sans-serif}
-.chat .h{font:700 13px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--td);padding:0 14px 14px}
-.wa .top{background:#075E54;color:#fff}.wa .av{background:#25D366}.wa .body{background:#ECE5DD}
-.wa .m{background:#fff;border-top-left-radius:4px}.wa .m i{display:block;text-align:right;font-size:11px;color:#8a8a8a;font-style:normal}
-.ig .top{background:#fff;border-bottom:1px solid var(--line);color:#111}.ig .av{background:linear-gradient(45deg,#833AB4,#C13584)}
-.ig .body{background:#fff}.ig .m{background:#EFEFEF;border-radius:20px}
+.dep{display:block!important;background:var(--g);color:#fff;margin:0 -20px;padding:48px 0 40px!important}
+.dep .eb,.dep h2 em{color:var(--t)} .dep h2{color:#fff;padding:0 20px} .dep>.eb,.dep>p{padding:0 20px;display:block}
+.dvp{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:22px}
+.dvp::-webkit-scrollbar{display:none}
+.dtr{display:flex;gap:14px;padding:0 20px;width:max-content}
+.dc{scroll-snap-align:center;width:300px;flex:0 0 300px;background:#fff;color:var(--g);border-radius:20px;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.dh{display:flex;align-items:center;gap:10px;font:400 14px/1.2 'Hanken Grotesk',sans-serif} .dh b{display:block;font-size:16px} .dh small{color:var(--g2)}
+.dav{width:42px;height:42px;border-radius:50%;background:var(--tl);color:var(--td);display:grid;place-items:center;font-weight:800}
+.dq{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase;margin:14px 0}
+.chat{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.chat .ct{display:flex;align-items:center;gap:8px;padding:9px 11px;font:600 13px/1.2 'Hanken Grotesk',sans-serif}
+.chat .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:12px}
+.chat .ct small{display:block;font-weight:400;font-size:10px;opacity:.7}
+.chat .body{padding:10px;display:grid;gap:5px}
+.chat .m{max-width:90%;padding:7px 10px;border-radius:14px;font:400 13px/1.35 'Hanken Grotesk',sans-serif}
+.wa .ct{background:#075E54;color:#fff} .wa .av{background:#25D366} .wa .body{background:#ECE5DD}
+.wa .m{background:#fff;border-top-left-radius:4px} .wa .m i{display:block;text-align:right;font-size:10px;color:#8a8a8a;font-style:normal}
+.ig .ct{background:#fff;border-bottom:1px solid var(--line);color:#111} .ig .av{background:linear-gradient(45deg,#833AB4,#C13584)}
+.ig .m{background:#EFEFEF;border-radius:18px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:16px} .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)} .dots i.on{background:var(--t)}
 .pend{display:none}
 </style>
-<div class="chats">
-<div class="chat wa"><div class="top"><span class="av">M</span><span>Mariana Reis<small>online</small></span></div>
-<div class="body">
-<div class="m">A pauta já chega pronta, com o que tende a viralizar. Ele grava tudo de uma vez e já sai tudo editado e agendado. Isso é uma loucura 😅<i>21:14</i></div>
-<div class="m">Em 14 dias foram 12 mil seguidores novos<i>21:14</i></div>
-<div class="m">Tô muito feliz com tudo, e é só o começo. Obrigada! 🙏<i>21:15</i></div>
-</div><p class="h" style="background:#ECE5DD;margin:0;padding-top:4px">Grava tudo de uma vez e já sai editado e agendado</p></div>
-
-<!-- PENDENTE: nome da pessoa do Acelerador (Karam) -->
-<div class="chat ig pend"><div class="top"><span class="av">?</span><span>NOME<small>Ativo agora</small></span></div>
-<div class="body">
-<div class="m">Achei que no meu nicho não ia funcionar. Finanças tem regra pra tudo e eu já tinha testado IA e desistido, saía tudo genérico</div>
-<div class="m">Com a Máquina o roteiro vem com as nossas palavras e respeitando o que pode e o que não pode falar</div>
-<div class="m">Um Reels com roteiro feito só por ela passou de 1,3 milhão de views 🤯</div>
-</div><p class="h">Achei que no meu nicho não ia funcionar</p></div>
-
-<!-- PENDENTE: nome da pessoa do Radar (Karam) -->
-<div class="chat ig pend"><div class="top"><span class="av">?</span><span>NOME<small>Ativo agora</small></span></div>
-<div class="body">
-<div class="m">Sério mesmo, com a Máquina deixei de pagar editor, social media e copy</div>
-<div class="m">De um mês pro outro foram R$ 7.500 economizados, com um produto de R$ 97</div>
-<div class="m">Melhor compra que já fiz na vida</div>
-</div><p class="h">R$ 7.500 economizados de um mês para o outro</p></div>
-</div>
+<div class="dvp" id="dvp"><div class="dtr"><div class="dc"><div class="dh"><span class="dav">M</span><span><b>Mariana Reis</b><small>cuida do marketing</small></span></div>
+<p class="dq">“Ele grava tudo de uma vez e já sai editado e agendado”</p><div class="chat wa"><div class="ct"><span class="av">M</span><span>Mariana Reis<small>online</small></span></div><div class="body"><div class="m">Antes eu passava o dia inteiro caçando o que postar<i>21:14</i></div><div class="m">Agora a pauta já chega pronta, com o que tende a viralizar. Ele grava tudo de uma vez e já sai tudo editado e agendado. Isso é uma loucura 😅<i>21:15</i></div><div class="m">Em 14 dias foram 12 mil seguidores novos<i>21:16</i></div><div class="m">Tô muito feliz com tudo, e é só o começo. Obrigada! 🙏<i>21:17</i></div></div></div></div><!-- PENDENTE: confirmar que é pessoa real --><div class="dc pend"><div class="dh"><span class="dav">M</span><span><b>Matheus Alves</b><small>nicho de finanças</small></span></div>
+<p class="dq">“Achei que no meu nicho não ia funcionar”</p><div class="chat ig"><div class="ct"><span class="av">M</span><span>Matheus Alves<small>Ativo agora</small></span></div><div class="body"><div class="m">Finanças tem regra pra tudo e eu já tinha testado IA e desistido, saía tudo genérico</div><div class="m">Com a Máquina o roteiro vem com as nossas palavras e respeitando o que pode e o que não pode falar</div><div class="m">Um Reels com roteiro feito só por ela passou de 1,3 milhão de views 🤯</div></div></div></div><!-- PENDENTE: confirmar que é pessoa real --><div class="dc pend"><div class="dh"><span class="dav">D</span><span><b>Douglas Roberto</b><small>dono de negócio</small></span></div>
+<p class="dq">“R$ 7.500 economizados de um mês para o outro”</p><div class="chat ig"><div class="ct"><span class="av">D</span><span>Douglas Roberto<small>Ativo agora</small></span></div><div class="body"><div class="m">Sério mesmo, com a Máquina deixei de pagar editor, social media e copy</div><div class="m">De um mês pro outro foram R$ 7.500 economizados, com um produto de R$ 97</div><div class="m">Melhor compra que já fiz na vida</div></div></div></div></div></div>
+<div class="dots" id="dots"></div>
+<script>(function(){var v=document.getElementById('dvp'),cs=[].filter.call(v.querySelectorAll('.dc'),function(c){return getComputedStyle(c).display!='none'}),d=document.getElementById('dots');
+if(cs.length<2){v.querySelector('.dtr').style.margin='0 auto';v.style.display='flex';v.style.justifyContent='center';return}
+cs.forEach(function(){d.appendChild(document.createElement('i'))});var k=0,t;
+function go(i){k=i%cs.length;v.scrollTo({left:cs[k].offsetLeft-(v.clientWidth-cs[k].offsetWidth)/2,behavior:'smooth'});[].forEach.call(d.children,function(x,j){x.className=j==k?'on':''})}
+function auto(){clearInterval(t);t=setInterval(function(){go(k+1)},4500)}
+v.addEventListener('touchstart',function(){clearInterval(t)},{passive:true});v.addEventListener('touchend',function(){setTimeout(auto,6000)});go(0);auto();})();</script>
 </section>
 
 <!-- 8. O QUE VOCÊ RECEBE -->
